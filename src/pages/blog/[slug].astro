@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BlogPostLayout from '@/layouts/BlogPostLayout.astro';
-import { readingTime } from '@/utils/blog';
+import { excerpt, readingTime } from '@/utils/blog';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('blog'))
@@ -17,16 +17,20 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 
 const readTime = readingTime(post.body ?? '');
+// Link previews need a line even when a post shows none under its title.
+const summary = post.data.description ?? excerpt(post.body ?? '', 100, 160);
 ---
 
 <BlogPostLayout
   title={post.data.title}
   description={post.data.description}
+  summary={summary}
   date={post.data.date}
   tags={post.data.tags}
   readingTime={readTime}
   cover={post.data.cover}
   coverAlt={post.data.coverAlt}
+  format={post.data.format}
 >
   <Content />
 </BlogPostLayout>

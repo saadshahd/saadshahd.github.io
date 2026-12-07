@@ -1,0 +1,45 @@
+---
+title: "What the hell is taste?!"
+date: 2026-12-06
+draft: false
+format: "deck"
+tags: ["ai", "engineering"]
+cover: "/images/blog/what-the-hell-is-taste/cover.webp"
+coverAlt: "A lone dark figure walking out between rows of humming, blue-lit machines in a blue-gray hall, toward one golden shaft of light"
+---
+
+import SlideDeck from "@/components/SlideDeck.astro";
+import Sources from "@/slides/what-the-hell-is-taste/Sources.astro";
+import Slide01 from "@/slides/what-the-hell-is-taste/01-intro.mdx";
+import SlideB1 from "@/slides/what-the-hell-is-taste/b1-transformational-tool.mdx";
+import SlideB2 from "@/slides/what-the-hell-is-taste/b2-value.mdx";
+import SlideB3 from "@/slides/what-the-hell-is-taste/b3-desirability.mdx";
+import Slide03 from "@/slides/what-the-hell-is-taste/03-you-choose-there.mdx";
+import Slide04 from "@/slides/what-the-hell-is-taste/04-the-board.mdx";
+import Slide04b from "@/slides/what-the-hell-is-taste/04b-hold-the-want.mdx";
+import Slide05 from "@/slides/what-the-hell-is-taste/05-stay-in-the-loop.mdx";
+import Slide06 from "@/slides/what-the-hell-is-taste/06-ownership.mdx";
+import Slide07 from "@/slides/what-the-hell-is-taste/07-still-figuring-out.mdx";
+import Slide08 from "@/slides/what-the-hell-is-taste/08-simple-vs-easy.mdx";
+import Slide09 from "@/slides/what-the-hell-is-taste/09-builders-stay.mdx";
+import SlideEnd from "@/slides/what-the-hell-is-taste/10-what-i-hold.mdx";
+
+export const slides = [
+  { kind: "beat", step: "Gift or habit?", Content: Slide01 },
+  { kind: "background", step: "Agents expand thought", Content: SlideB1 },
+  { kind: "background", step: "Value: scarce × wanted", Content: SlideB2 },
+  { kind: "background", step: "Builders see desire", Content: SlideB3 },
+  { kind: "background", step: "You choose there", Content: Slide03 },
+  { kind: "beat", step: "One move at a time", Content: Slide04 },
+  { kind: "beat", step: "Stay in the loop", Content: Slide05 },
+  { kind: "beat", step: "Judgment, not title", Content: Slide06 },
+  { kind: "beat", step: "Keep the working thing", Content: Slide07 },
+  { kind: "beat", step: "Say no to what works", Content: Slide08 },
+  { kind: "beat", step: "Builders stay", Content: Slide09 },
+  { kind: "beat", step: "Agents pull attention", Content: Slide04b },
+  { kind: "beat", step: "Hold the want", Content: SlideEnd },
+];
+
+<SlideDeck slides={slides} />
+
+<Sources />

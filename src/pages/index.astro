@@ -104,7 +104,7 @@ const posts = (await getCollection('blog'))
               <span aria-hidden="true">&middot;</span>
               <span>~{readTime} read</span>
             </div>
-            <Body size="base" as="p" class="text-pretty">{post.data.description}</Body>
+            {post.data.description && <Body size="base" as="p" class="text-pretty">{post.data.description}</Body>}
           </Card>
         );
       })}

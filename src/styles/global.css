@@ -305,9 +305,36 @@ section pre {
   margin-bottom: 1.5rem;              /* mb-6 */
 }
 
+/* ===== Blog column: one text width and left edge for list, posts and slides ===== */
+/* 66 characters of 1.125rem serif at desktop (0.524em per character); phone body is 0.9375rem (18px). */
+:root {
+  --blog-body-size: 0.9375rem;
+  --blog-measure: 100%;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --blog-body-size: 1.125rem;
+    --blog-measure: 38.5rem;
+  }
+}
+
+.blog-column {
+  width: 100%;
+  max-width: var(--blog-measure);
+  margin-inline: auto;
+}
+
 /* ===== Blog Prose Styling ===== */
+.blog-prose h2,
+.blog-prose h3 {
+  text-wrap: balance;
+}
+
 .blog-prose p {
+  text-wrap: pretty;
   font-family: var(--font-family-serif); /* Newsreader - reading serif body */
+  font-size: var(--blog-body-size);
   color: var(--color-text-light);
 }
 
@@ -317,8 +344,6 @@ section pre {
 }
 
 .blog-prose > p:first-child {
-  font-family: var(--font-family-serif);
-  font-size: 1.125rem;
   line-height: 1.7;
   color: var(--color-text);
 }

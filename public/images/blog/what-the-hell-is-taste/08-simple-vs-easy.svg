@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 510" role="img" aria-label="Simple comes from thinking, understanding the context and removing what is extra; easy skips the thinking." font-family="system-ui, sans-serif" font-size="54" fill="#0F172A" stroke="#0F172A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="4" y="4" width="570" height="502" rx="24" fill="none"/>
+<rect x="594" y="4" width="570" height="502" rx="24" fill="none" stroke-dasharray="16 12"/>
+<text x="289" y="84" font-weight="700" text-anchor="middle" stroke="none">Simple</text>
+<text x="879" y="84" font-weight="700" text-anchor="middle" stroke="none">Easy</text>
+<rect x="40" y="124" width="498" height="96" rx="24" fill="#F4C430"/>
+<rect x="40" y="248" width="498" height="96" rx="24" fill="#F4C430"/>
+<rect x="40" y="372" width="498" height="96" rx="24" fill="#F4C430"/>
+<text x="289" y="191" text-anchor="middle" stroke="none">Think</text>
+<text x="289" y="315" text-anchor="middle" stroke="none">Understand</text>
+<text x="289" y="439" text-anchor="middle" stroke="none">Remove</text>
+<text x="879" y="315" text-anchor="middle" stroke="none">(skipped)</text>
+</svg>

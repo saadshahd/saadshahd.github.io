@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 464">
+  <g stroke="#0F172A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="4" width="1160" height="130" rx="24" fill="#F4C430" />
+    <g fill="#0EA5E9">
+      <rect x="4" y="234" width="380" height="130" rx="24" />
+      <rect x="394" y="234" width="380" height="130" rx="24" />
+      <rect x="784" y="234" width="380" height="130" rx="24" />
+    </g>
+    <g fill="none">
+      <path d="M194 222 V146 M176 168 L194 146 L212 168" />
+      <path d="M584 222 V146 M566 168 L584 146 L602 168" />
+      <path d="M974 222 V146 M956 168 L974 146 L992 168" />
+    </g>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="54" fill="#0F172A" text-anchor="middle">
+    <g font-weight="700">
+      <text x="584" y="88">Your attention</text>
+      <text x="194" y="318">Agent</text>
+      <text x="584" y="318">Agent</text>
+      <text x="974" y="318">Agent</text>
+    </g>
+    <text x="584" y="452" font-weight="600">More agents, more pull.</text>
+  </g>
+</svg>

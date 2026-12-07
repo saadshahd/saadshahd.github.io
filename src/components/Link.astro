@@ -8,8 +8,9 @@ const link = cva(
     variants: {
       variant: {
         nav: 'text-sm text-text-lighter hover:text-text font-medium focus:ring-primary py-3 px-2',
-        inline: 'text-secondary border-b border-secondary-light hover:text-secondary-dark hover:border-secondary-dark focus:ring-secondary',
-        external: 'text-secondary hover:text-secondary-dark inline-flex items-center gap-1 focus:ring-secondary',
+        inline: 'text-secondary-dark border-b border-secondary-dark hover:text-text hover:border-text focus:ring-secondary',
+        external: 'text-secondary-dark hover:text-text inline-flex items-center gap-1 focus:ring-secondary',
+        rail: 'step-rail__link flex items-center gap-2 min-h-6 min-w-6 text-text-lighter focus:ring-secondary-dark',
       },
       active: {
         true: 'text-text font-semibold',

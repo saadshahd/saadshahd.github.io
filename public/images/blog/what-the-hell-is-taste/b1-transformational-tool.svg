@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 434">
+  <g stroke="#0F172A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <rect x="4" y="4" width="568" height="426" rx="24" />
+    <rect x="596" y="4" width="568" height="426" rx="24" />
+    <rect x="912" y="312" width="236" height="82" rx="24" fill="#F4C430" />
+    <path d="M330 344 H536 M940 148 H1132 M940 286 H1132" />
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="54" fill="#0F172A">
+    <text x="40" y="70" font-weight="700">Roman numerals</text>
+    <text x="40" y="130">Plain numerals</text>
+    <text x="40" y="190">stop at 3,999</text>
+    <text x="536" y="266" text-anchor="end">MCMXCIV</text>
+    <text x="536" y="326" text-anchor="end">× XLVII</text>
+    <text x="536" y="404" font-weight="700" text-anchor="end">= ?</text>
+    <text x="632" y="70" font-weight="700">Place value</text>
+    <text x="632" y="130">A child,</text>
+    <text x="632" y="190">on paper</text>
+    <g text-anchor="end" style="font-variant-numeric: tabular-nums">
+      <text x="1132" y="70">1994</text>
+      <text x="1132" y="130">47</text>
+      <text x="1132" y="208">13958</text>
+      <text x="1132" y="268">79760</text>
+      <text x="1132" y="364" font-weight="700">93718</text>
+    </g>
+    <text x="940" y="130">×</text>
+  </g>
+</svg>

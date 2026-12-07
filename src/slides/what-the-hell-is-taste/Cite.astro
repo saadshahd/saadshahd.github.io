@@ -1,0 +1,15 @@
+---
+// Cite - superscript citation number linking to its entry in <Sources />.
+// The number comes from the key's place in ./sources.ts; an unknown key throws.
+import Link from '@/components/Link.astro';
+import { sourceNumber, type SourceKey } from './sources';
+
+interface Props {
+  id: SourceKey;
+}
+
+const { id } = Astro.props;
+const number = sourceNumber(id);
+---
+
+<sup class="ml-0.5"><Link href={`#source-${id}`} class="text-xs px-0.5">[{number}]</Link></sup>

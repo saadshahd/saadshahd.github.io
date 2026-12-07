@@ -11,15 +11,17 @@ import { mapTagToBadge } from '@/utils/blog';
 
 interface Props {
   title: string;
-  description: string;
+  description?: string;
+  summary: string;
   date: Date;
   tags: string[];
   readingTime: string;
   cover?: string;
   coverAlt?: string;
+  format?: 'prose' | 'deck';
 }
 
-const { title, description, date, tags, readingTime, cover, coverAlt } = Astro.props;
+const { title, description, summary, date, tags, readingTime, cover, coverAlt, format = 'prose' } = Astro.props;
 
 const formattedDate = date.toLocaleDateString('en-US', {
   year: 'numeric',
@@ -30,37 +32,52 @@ const formattedDate = date.toLocaleDateString('en-US', {
 const tagBadges = tags.map(mapTagToBadge);
 ---
 
-<Layout title={`${title} - Saad Shahd`} description={description}>
-  <Container width="narrow" spacing="default" as="article">
-    {cover && (
-      <img
-        src={cover}
-        alt={coverAlt ?? ''}
-        class="w-full aspect-video object-cover rounded-lg mb-10"
-        loading="eager"
-      />
-    )}
-    <header class="mb-12">
-      <Heading level={1} as="h1" spacing="compact">
-        <span>{title}</span>
-      </Heading>
-      <Body size="base" as="p" class="font-serif text-text-lighter mb-6 leading-tight">{description}</Body>
-      <div class="flex flex-wrap items-center gap-4 mb-3">
-        <time datetime={date.toISOString()} class="text-sm text-text-lighter">
-          {formattedDate}
-        </time>
-        <ReadingMetadata readingTime={readingTime} />
+<Layout title={`${title} - Saad Shahd`} description={summary}>
+  <article>
+    <Container width="default" spacing="default" as="div">
+      <div class="blog-column">
+        {cover && (
+          <img
+            src={cover}
+            alt={coverAlt ?? ''}
+            class="w-full aspect-video object-cover rounded-lg mb-10"
+            loading="eager"
+          />
+        )}
+        <header class:list={[{ 'mb-12': format === 'prose' }]}>
+          <Heading level={1} as="h1" spacing="compact">
+            <span>{title}</span>
+          </Heading>
+          {description && <Body size="base" as="p" class="font-serif text-text-lighter mb-6 leading-tight">{description}</Body>}
+          <div class:list={['flex flex-wrap items-center gap-4', { 'mb-3': format === 'prose' }]}>
+            <time datetime={date.toISOString()} class="text-sm text-text-lighter">
+              {formattedDate}
+            </time>
+            <ReadingMetadata readingTime={readingTime} />
+          </div>
+        </header>
+        {format === 'prose' && (
+          <>
+            <section class="blog-prose">
+              <slot />
+            </section>
+            <SectionDivider spacing="major" />
+            <footer>
+              <Link href="/blog" variant="inline">&larr; All posts</Link>
+            </footer>
+          </>
+        )}
       </div>
-    </header>
-
-    <section class="blog-prose">
-      <slot />
-    </section>
-
-    <SectionDivider spacing="major" />
-
-    <footer>
-      <Link href="/blog" variant="inline">&larr; All posts</Link>
-    </footer>
-  </Container>
+    </Container>
+    {format === 'deck' && (
+      <>
+        <slot />
+        <Container width="default" spacing="default" as="div">
+          <footer class="blog-column">
+            <Link href="/blog" variant="inline">&larr; All posts</Link>
+          </footer>
+        </Container>
+      </>
+    )}
+  </article>
 </Layout>

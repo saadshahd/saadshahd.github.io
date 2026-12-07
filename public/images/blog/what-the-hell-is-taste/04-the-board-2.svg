@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 500">
+  <g stroke="#0F172A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <rect x="4" y="4" width="400" height="400" />
+    <path d="M104 4 V404 M204 4 V404 M304 4 V404 M4 104 H404 M4 204 H404 M4 304 H404" />
+    <path d="M76.6 314.9 Q82.3 225.7 123.2 184.8" />
+    <path d="M108 188.3 L123.2 184.8 L119.7 200" />
+    <path d="M193.1 131.4 Q278 130.1 323.3 84.8" />
+    <path d="M308.1 88.3 L323.3 84.8 L319.8 100" />
+  </g>
+  <g stroke="#0F172A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="#F4C430">
+    <circle cx="54" cy="354" r="36" />
+    <circle cx="154" cy="154" r="36" />
+    <circle cx="354" cy="54" r="36" />
+    <rect x="464" y="4" width="700" height="118" rx="24" />
+    <rect x="464" y="145" width="700" height="118" rx="24" />
+    <rect x="464" y="286" width="700" height="118" rx="24" />
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="54" fill="#0F172A" text-anchor="middle">
+    <g font-weight="700">
+      <text x="54" y="373">1</text>
+      <text x="154" y="173">2</text>
+      <text x="354" y="73">3</text>
+      <text x="814" y="82">Clarify the intent</text>
+      <text x="814" y="223">Shape the path</text>
+      <text x="814" y="364">Judge the result</text>
+    </g>
+    <text x="584" y="484" font-weight="600">You choose the move, and when.</text>
+  </g>
+</svg>

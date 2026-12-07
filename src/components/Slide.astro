@@ -1,0 +1,156 @@
+---
+import Link from './Link.astro';
+import { cva, type VariantProps } from 'class-variance-authority';
+
+const slide = cva(
+  'slide flex flex-col justify-start min-h-svh snap-start pt-20 pb-20 md:pb-10 px-4 md:px-6',
+  {
+    variants: {
+      kind: {
+        beat: '',
+        background: 'bg-surface border-y border-neutral-lighter',
+      },
+    },
+    defaultVariants: { kind: 'beat' },
+  }
+);
+
+interface Props extends VariantProps<typeof slide> {
+  id: string;
+  label: string;
+  total?: number;
+  skipTo?: { id: string; label: string };
+}
+
+const { id, label, kind = 'beat', total, skipTo } = Astro.props;
+const position = total ? `${label} / ${total}` : label;
+const marker = kind === 'background' ? `${position} · Background` : position;
+---
+
+<section
+  id={id}
+  class={slide({ kind })}
+  aria-label={marker}
+>
+  <div class="blog-column">
+    <p class="slide-marker font-sans text-sm uppercase tracking-widest text-text-lighter mb-4 flex flex-wrap items-baseline gap-x-4">
+      <span>{marker}</span>
+      {skipTo && <Link href={`#${skipTo.id}`} class="border-b-0">Skip<span class="sr-only"> to {skipTo.label}</span> →</Link>}
+    </p>
+    <div class="slide-body">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .slide-body > :first-child {
+    margin-top: 0;
+  }
+  .slide-body h2 {
+    font-family: var(--font-family-sans);
+    font-size: var(--text-xl);
+    line-height: 1.2;
+    font-weight: 600;
+    color: var(--color-text);
+    text-wrap: balance;
+    margin-bottom: 1rem;
+  }
+  .slide-body p {
+    font-family: var(--font-family-serif);
+    font-size: var(--blog-body-size);
+    line-height: 1.6;
+    color: var(--color-text-light);
+    margin-bottom: 0.75rem;
+  }
+  .slide-body p {
+    text-wrap: pretty;
+  }
+  .slide-body p.answer {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--color-text);
+    text-wrap: balance;
+  }
+  .slide-body ul {
+    list-style: disc;
+    padding-left: 1.25em;
+    margin-bottom: 0.75rem;
+    font-family: var(--font-family-serif);
+    font-size: var(--blog-body-size);
+    line-height: 1.6;
+    color: var(--color-text-light);
+  }
+  .slide-body ul ::marker {
+    color: var(--color-text-lighter);
+  }
+  .slide-body strong,
+  .slide-body em {
+    color: var(--color-text);
+  }
+  .slide-body a {
+    color: var(--color-secondary-dark);
+    border-bottom: 1px solid var(--color-secondary-dark);
+  }
+  .slide-body a:hover {
+    color: var(--color-text);
+    border-color: var(--color-text);
+  }
+  .slide-body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    color: var(--color-text-light);
+  }
+  .slide-body th,
+  .slide-body td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--color-neutral-light);
+  }
+  .slide-body th {
+    color: var(--color-text);
+  }
+  .slide-body pre {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  /* One scale for every figure: full column, shrinking together on short
+     screens. Figures are at most 640/1168 tall, so 82svh wide keeps them
+     within 45svh. */
+  .slide-body :is(img, svg, figure) {
+    display: block;
+    width: min(100%, 82svh);
+    height: auto;
+  }
+  .slide-body img {
+    margin: 0.75rem 0 0;
+  }
+  .slide-body sup,
+  .slide-body sup a {
+    white-space: nowrap;
+  }
+  .slide-body sup a {
+    border-bottom: 0;
+    color: var(--color-secondary-dark);
+  }
+  .slide-body sup a:hover {
+    color: var(--color-text);
+  }
+  @media (min-width: 768px) {
+    .slide-body h2 {
+      font-size: var(--text-2xl);
+    }
+    .slide-body p.answer {
+      font-size: var(--text-xl);
+    }
+  }
+  .slide-body p:has(> img) {
+    margin-bottom: 0;
+  }
+  .slide-body :is(p:has(> img), figure) + * {
+    margin-top: 0.75rem;
+  }
+</style>

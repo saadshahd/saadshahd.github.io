@@ -1,0 +1,147 @@
+---
+// SlideDeck - scroll-snap container for full-screen slides, with a step rail.
+// Numbers the slides, renders each one, and builds the rail at build time from
+// the same list. The script only lights the tick of the slide in view.
+import Link from './Link.astro';
+import Slide from './Slide.astro';
+
+interface Props {
+  slides: { kind: 'beat' | 'background'; step: string; Content: any }[];
+}
+
+const { slides } = Astro.props;
+const total = slides.length;
+const items = slides.map((slide, i) => {
+  const label = String(i + 1).padStart(2, '0');
+  return { ...slide, label, id: `slide-${label}` };
+});
+// A background slide skips to the first beat after it, if any.
+const skipTarget = (i: number) => items.slice(i + 1).find((s) => s.kind === 'beat');
+---
+
+<nav class="step-rail" aria-label="Slides">
+  {
+    items.map(({ id, step, kind }) => (
+      <Link variant="rail" href={`#${id}`}>
+        <span class="step-rail__tick" data-kind={kind} />
+        <span class="step-rail__label">{step}</span>
+      </Link>
+    ))
+  }
+</nav>
+<div class="slide-deck">
+  {
+    items.map(({ id, kind, label, Content }, i) => (
+      <Slide
+        id={id}
+        kind={kind}
+        label={label}
+        total={total}
+        skipTo={kind === 'background' ? skipTarget(i) : undefined}
+      >
+        <Content />
+      </Slide>
+    ))
+  }
+</div>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.step-rail__link')];
+  const ticks = new Map(
+    links.map((link) => [document.getElementById(link.hash.slice(1)), link] as const)
+  );
+
+  // The slide crossing the viewport's middle line is the one in view.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        links.forEach((link) => link.removeAttribute('aria-current'));
+        ticks.get(target as HTMLElement)?.setAttribute('aria-current', 'step');
+      }
+    },
+    { rootMargin: '-50% 0px -50% 0px' }
+  );
+  ticks.forEach((_, slide) => slide && observer.observe(slide));
+</script>
+
+<style is:global>
+  html:has(.slide-deck) {
+    scroll-snap-type: y proximity;
+  }
+
+  /* Rail sits in the left margin beside the text column; too narrow → hidden. */
+  .step-rail {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .step-rail {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+    }
+  }
+
+  .step-rail__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    min-height: 24px;
+    min-width: 24px;
+    color: var(--color-text-lighter);
+  }
+  .step-rail__tick {
+    flex: none;
+    height: 2px;
+    width: 20px;
+    background: currentColor;
+    border-radius: 1px;
+    transition: background-color 0.15s;
+  }
+  .step-rail__label {
+    position: absolute;
+    left: 28px;
+    /* Fills the margin between the rail and the text column, never more. */
+    width: min(8.5rem, calc((100vw - 38.5rem) / 2 - 44px));
+    font-family: var(--font-family-sans);
+    font-size: var(--text-xs);
+    line-height: 1.25;
+    color: var(--color-secondary-dark);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+  }
+  .step-rail__link:is(:hover, :focus-visible) .step-rail__label {
+    opacity: 1;
+  }
+  .step-rail__link[aria-current='step'] {
+    color: var(--color-secondary-dark);
+  }
+  /* Background ticks are gold when idle; the slide in view stays blue. */
+  .step-rail__tick[data-kind='background'] {
+    color: var(--color-highlight-gold);
+  }
+  .step-rail__link[aria-current='step'] .step-rail__tick {
+    color: var(--color-secondary-dark);
+  }
+  .step-rail__link:focus-visible {
+    outline: 2px solid var(--color-secondary-dark);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html:has(.slide-deck) {
+      scroll-behavior: auto;
+    }
+    .step-rail__tick,
+    .step-rail__label {
+      transition: none;
+    }
+  }
+</style>

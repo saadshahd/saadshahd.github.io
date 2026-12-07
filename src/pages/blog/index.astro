@@ -16,8 +16,9 @@ const posts = (await getCollection('blog'))
 
 <Layout title="Blog - Saad Shahd">
   <Container width="default" spacing="default">
+   <div class="blog-column">
     <Heading level={1} as="h1" class="mb-4"><span>Blog</span></Heading>
-    <Body size="xl" as="p" class="text-text-lighter mb-12">
+    <Body size="base" as="p" class="text-text-lighter mb-12">
       On systems, engineering, and the questions worth sitting with
     </Body>
 
@@ -46,15 +47,16 @@ const posts = (await getCollection('blog'))
               <span>~{readTime} read</span>
             </div>
             
-            <Body size="base" as="p">{post.data.description}</Body>
-            <Body size="sm" as="p" class="text-text-lighter mt-2 line-clamp-2">{excerpt(post.body ?? '')}</Body>
+            {post.data.description && <Body size="base" as="p">{post.data.description}</Body>}
+            <Body size="base" as="p" class="text-text-lighter mt-2 line-clamp-2">{excerpt(post.body ?? '')}</Body>
           </Card>
         );
       })}
     </div>
 
-    <Body size="sm" as="p" class="text-text-lighter mt-12">
+    <Body size="base" as="p" class="text-text-lighter mt-12">
       Want to discuss systems architecture, functional programming patterns, or designing for recovery when systems fail? <Link href="/contact" variant="inline">Start a conversation &rarr;</Link>
     </Body>
+   </div>
   </Container>
 </Layout>

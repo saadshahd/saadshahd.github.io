@@ -1,0 +1,19 @@
+---
+// Sources - the numbered list every <Cite /> links to. Place once, after the content.
+import Link from '@/components/Link.astro';
+import { sources } from './sources';
+---
+
+<section class="mx-auto w-full max-w-4xl px-4 md:px-6 py-16 pb-24" aria-labelledby="sources-heading">
+  <h2 id="sources-heading" class="font-display text-2xl font-bold text-text mb-4">Sources</h2>
+  <ol class="list-decimal pl-6 space-y-3 text-text-light">
+    {
+      sources.map((source) => (
+        <li id={`source-${source.key}`} class="scroll-mt-24 target:text-text">
+          {'authors' in source && `${source.authors}. `}
+          <Link href={source.url} external>{source.title}</Link>.{'site' in source && ` ${source.site}.`}
+        </li>
+      ))
+    }
+  </ol>
+</section>
