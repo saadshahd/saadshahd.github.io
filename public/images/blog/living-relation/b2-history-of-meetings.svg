@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 240" role="img" aria-label="Two systems at four meetings. At meeting 1 both are flat and apart. At each later meeting both have changed shape, and they sit closer. At meeting 4 they fit together.">
+<g font-family="system-ui, sans-serif" font-size="36" font-weight="600" fill="#0F172A" stroke="#0F172A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M29 20 H85 V75 H85 V125 H85 V180 H29 Z" fill="#FFFFFF"/><path d="M135 20 H191 V180 H135 V125 H135 V75 H135 Z" fill="#FFFFFF"/>
+<text x="110" y="226" stroke="none" text-anchor="middle" fill="#475569" font-weight="500">meeting 1</text>
+<path d="M257 20 H313 V75 H323 V125 H313 V180 H257 Z" fill="#FFFFFF"/><path d="M347 20 H403 V180 H347 V125 H357 V75 H347 Z" fill="#FFFFFF"/>
+<text x="330" y="226" stroke="none" text-anchor="middle" fill="#475569" font-weight="500">meeting 2</text>
+<path d="M486 20 H542 V75 H562 V125 H542 V180 H486 Z" fill="#FFFFFF"/><path d="M558 20 H614 V180 H558 V125 H578 V75 H558 Z" fill="#FFFFFF"/>
+<text x="550" y="226" stroke="none" text-anchor="middle" fill="#475569" font-weight="500">meeting 3</text>
+<path d="M714 20 H770 V75 H800 V125 H770 V180 H714 Z" fill="#F4C430"/><path d="M770 20 H826 V180 H770 V125 H800 V75 H770 Z" fill="#F4C430"/>
+<text x="770" y="226" stroke="none" text-anchor="middle" fill="#475569" font-weight="500">meeting 4</text>
+</g></svg>
