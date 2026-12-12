@@ -1,7 +1,8 @@
 ---
 // SlideDeck - scroll-snap container for full-screen slides, with a step rail.
 // Numbers the slides, renders each one, and builds the rail at build time from
-// the same list. The script only lights the tick of the slide in view.
+// the same list. The script marks the slide in view on the rail and moves
+// between slides on the arrow keys.
 import Link from './Link.astro';
 import Slide from './Slide.astro';
 
@@ -46,23 +47,85 @@ const skipTarget = (i: number) => items.slice(i + 1).find((s) => s.kind === 'bea
 </div>
 
 <script>
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('.step-rail__link')];
-  const ticks = new Map(
-    links.map((link) => [document.getElementById(link.hash.slice(1)), link] as const)
-  );
+  import { prefersReducedMotion } from '@/utils/animations';
+
+  // Read fresh each time: the client router swaps pages without reloading.
+  const deckSlides = () => [...document.querySelectorAll<HTMLElement>('.slide-deck > .slide')];
+  const railLinks = () => [...document.querySelectorAll<HTMLAnchorElement>('.step-rail__link')];
+
+  // Ticks before the slide in view read as passed; the one in view is current.
+  const mark = (current: number) =>
+    railLinks().forEach((link, i) => {
+      link.toggleAttribute('data-passed', i < current);
+      if (i === current) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    });
 
   // The slide crossing the viewport's middle line is the one in view.
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const { isIntersecting, target } of entries) {
-        if (!isIntersecting) continue;
-        links.forEach((link) => link.removeAttribute('aria-current'));
-        ticks.get(target as HTMLElement)?.setAttribute('aria-current', 'step');
-      }
-    },
-    { rootMargin: '-50% 0px -50% 0px' }
-  );
-  ticks.forEach((_, slide) => slide && observer.observe(slide));
+  let observer: IntersectionObserver | undefined;
+  document.addEventListener('astro:page-load', () => {
+    observer?.disconnect();
+    const slides = deckSlides();
+    if (!slides.length) return;
+    observer = new IntersectionObserver(
+      (entries) => {
+        for (const { isIntersecting, target } of entries) {
+          if (isIntersecting) mark(slides.indexOf(target as HTMLElement));
+        }
+      },
+      { rootMargin: '-50% 0px -50% 0px' }
+    );
+    slides.forEach((slide) => observer!.observe(slide));
+  });
+
+  // Where the reader stands: a slide index, -1 above the deck, length below it.
+  const position = (slides: HTMLElement[]) => {
+    const middle = innerHeight / 2;
+    const i = slides.findIndex((s) => {
+      const { top, bottom } = s.getBoundingClientRect();
+      return top <= middle && bottom > middle;
+    });
+    if (i !== -1) return i;
+    return slides[0].getBoundingClientRect().top > middle ? -1 : slides.length;
+  };
+
+  // A smooth scroll still under way counts as arrived, so quick presses add up.
+  let pending: number | null = null;
+  let settle = 0;
+  addEventListener('scrollend', () => (pending = null));
+
+  const keys: Record<string, 1 | -1> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+  const editable = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
+
+  document.addEventListener('keydown', (event) => {
+    const step = keys[event.key];
+    if (!step || event.defaultPrevented) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if ((event.target as Element).closest?.(editable)) return;
+    const slides = deckSlides();
+    if (!slides.length) return;
+
+    const at = pending ?? position(slides);
+    const slide = slides[at];
+    // Inside a slide taller than the screen, scroll it natively first.
+    if (pending === null && slide) {
+      const { top, bottom } = slide.getBoundingClientRect();
+      if (step > 0 && bottom > innerHeight + 1) return;
+      if (step < 0 && top < -1) return go(slide, at, event);
+    }
+    const next = at + step;
+    // Past either end of the deck, the page scrolls as usual.
+    if (next < 0 || next >= slides.length) return;
+    go(slides[next], next, event);
+  });
+
+  function go(slide: HTMLElement, index: number, event: KeyboardEvent) {
+    event.preventDefault();
+    pending = index;
+    clearTimeout(settle);
+    settle = window.setTimeout(() => (pending = null), 1000);
+    slide.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }
 </script>
 
 <style is:global>
@@ -79,35 +142,52 @@ const skipTarget = (i: number) => items.slice(i + 1).find((s) => s.kind === 'bea
       display: flex;
       flex-direction: column;
       position: fixed;
-      left: 8px;
+      left: var(--spacing-md);
       top: 50%;
       transform: translateY(-50%);
       z-index: 10;
     }
   }
 
+  /* One mark per slide: a ring ahead, a dot passed, a bar for the slide in
+     view. Shape carries the state, so colour only adds the slide kind. */
   .step-rail__link {
     position: relative;
     display: flex;
     align-items: center;
-    gap: var(--spacing-sm);
+    justify-content: center;
     min-height: 24px;
     min-width: 24px;
     color: var(--color-text-lighter);
   }
+  .step-rail__link:has([data-kind='background']) {
+    color: var(--color-highlight-gold);
+  }
   .step-rail__tick {
     flex: none;
-    height: 2px;
-    width: 20px;
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid currentColor;
+    border-radius: 9999px;
+    transition:
+      height 0.2s ease-out,
+      background-color 0.2s ease-out;
+  }
+  .step-rail__link[data-passed] .step-rail__tick {
     background: currentColor;
-    border-radius: 1px;
-    transition: background-color 0.15s;
+  }
+  .step-rail__link[aria-current='step'] {
+    color: var(--color-secondary-dark);
+  }
+  .step-rail__link[aria-current='step'] .step-rail__tick {
+    height: 22px;
+    background: currentColor;
   }
   .step-rail__label {
     position: absolute;
-    left: 28px;
+    left: 32px;
     /* Fills the margin between the rail and the text column, never more. */
-    width: min(8.5rem, calc((100vw - 38.5rem) / 2 - 44px));
+    width: min(8.5rem, calc((100vw - 38.5rem) / 2 - 64px));
     font-family: var(--font-family-sans);
     font-size: var(--text-xs);
     line-height: 1.25;
@@ -119,15 +199,8 @@ const skipTarget = (i: number) => items.slice(i + 1).find((s) => s.kind === 'bea
   .step-rail__link:is(:hover, :focus-visible) .step-rail__label {
     opacity: 1;
   }
-  .step-rail__link[aria-current='step'] {
-    color: var(--color-secondary-dark);
-  }
-  /* Background ticks are gold when idle; the slide in view stays blue. */
-  .step-rail__tick[data-kind='background'] {
-    color: var(--color-highlight-gold);
-  }
-  .step-rail__link[aria-current='step'] .step-rail__tick {
-    color: var(--color-secondary-dark);
+  .step-rail__link:hover .step-rail__tick {
+    background: currentColor;
   }
   .step-rail__link:focus-visible {
     outline: 2px solid var(--color-secondary-dark);

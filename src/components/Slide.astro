@@ -2,8 +2,10 @@
 import Link from './Link.astro';
 import { cva, type VariantProps } from 'class-variance-authority';
 
+// Content sits centred in the space below the sticky header; a slide taller
+// than the screen falls back to the top (safe), so nothing is clipped.
 const slide = cva(
-  'slide flex flex-col justify-start min-h-svh snap-start pt-20 pb-20 md:pb-10 px-4 md:px-6',
+  'slide flex flex-col justify-center-safe min-h-svh snap-start pt-24 pb-20 md:pb-10 px-4 md:px-6',
   {
     variants: {
       kind: {
