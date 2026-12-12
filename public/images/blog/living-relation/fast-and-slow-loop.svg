@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" role="img" aria-label="A loop between me and the model. I'm fast at learning, live. The model is fast at performing, but slow at learning: it goes to the lab for new weights.">
+<g font-family="system-ui, sans-serif" font-size="36" font-weight="600" fill="#0F172A" stroke="#0F172A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="150" cy="180" r="70" fill="#F4C430"/>
+<text x="150" y="196" stroke="none" text-anchor="middle" font-size="48" font-weight="700">I</text>
+<rect x="520" y="130" width="320" height="100" rx="20" fill="#FFFFFF"/>
+<text x="680" y="192" stroke="none" text-anchor="middle">The model</text>
+<path d="M220 150 C320 90 420 90 512 150" fill="none" stroke="#F4C430" stroke-width="8"/><path d="M488 128 L516 152 L480 160" fill="none" stroke="#F4C430" stroke-width="8"/>
+<path d="M512 210 C420 270 320 270 228 210" fill="none" stroke="#F4C430" stroke-width="8"/><path d="M254 232 L224 208 L260 202" fill="none" stroke="#F4C430" stroke-width="8"/>
+<text x="150" y="300" stroke="none" text-anchor="middle">fast at learning</text>
+<text x="150" y="344" stroke="none" text-anchor="middle">live</text>
+<text x="680" y="100" stroke="none" text-anchor="middle">fast at performing</text>
+<path d="M560 238 V368 M548 354 L560 368 L572 354" fill="none" stroke="#94A3B8"/>
+<path d="M620 368 V240 M608 254 L620 240 L632 254" fill="none" stroke="#94A3B8"/>
+<text x="640" y="318" stroke="none" font-size="32" fill="#475569" font-weight="500">new weights</text>
+<rect x="480" y="376" width="220" height="64" rx="16" fill="#FFFFFF" stroke="#94A3B8"/>
+<text x="590" y="420" stroke="none" text-anchor="middle" fill="#475569" font-weight="500">the lab</text>
+<text x="456" y="420" stroke="none" text-anchor="end" fill="#475569" font-weight="500">slow at learning</text>
+</g></svg>
