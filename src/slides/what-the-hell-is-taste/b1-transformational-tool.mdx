@@ -1,10 +1,11 @@
 import Quote from "@/components/Quote.astro";
-import Cite from "@/slides/what-the-hell-is-taste/Cite.astro";
+import Cite from "@/components/Cite.astro";
+import { sources } from "@/slides/what-the-hell-is-taste/sources";
 
 ## Are agents transformational?
 
 <Quote class="my-3!">
-  A transformational tool does more than speed up the old work. It "expands the possible range of human thought."<Cite id="ttft" />
+  A transformational tool does more than speed up the old work. It "expands the possible range of human thought."<Cite sources={sources} id="ttft" />
 </Quote>
 
 - Roman numerals wrote every number people needed.

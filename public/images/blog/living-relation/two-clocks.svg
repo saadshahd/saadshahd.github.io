@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 528" role="img" aria-label="Two clocks. Every session: I learn, my files change, the agent decides differently, and that feeds what I learn next. Every model release: everyone's usage goes to the lab, the lab trains, and new weights change how the agent decides.">
+  <g font-family="system-ui, sans-serif" font-size="40" font-weight="600" text-anchor="middle" fill="#0F172A" stroke="#0F172A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <text x="4" y="48" text-anchor="start" stroke="none" font-weight="700">Every session</text>
+    <rect x="4" y="70" width="352" height="140" rx="24" fill="#F4C430" /><text x="180" y="154" stroke="none">I learn</text>
+    <rect x="408" y="70" width="352" height="140" rx="24" fill="#F4C430" /><text x="584" y="132" stroke="none">My files</text><text x="584" y="178" stroke="none">change</text>
+    <rect x="812" y="70" width="352" height="140" rx="24" fill="#FFFFFF" /><text x="988" y="132" stroke="none">Agent decides</text><text x="988" y="178" stroke="none">differently</text>
+    <path d="M360 140 H404 M386 122 L404 140 L386 158" fill="none" /><path d="M764 140 H808 M790 122 L808 140 L790 158" fill="none" />
+    <path d="M900 214 V262 H180 V218 M162 236 L180 218 L198 236" fill="none" />
+    <text x="4" y="348" text-anchor="start" stroke="none" font-weight="700">Every model release</text>
+    <rect x="4" y="370" width="352" height="140" rx="24" fill="#FFFFFF" /><text x="180" y="432" stroke="none">Everyone's</text><text x="180" y="478" stroke="none">usage</text>
+    <rect x="408" y="370" width="352" height="140" rx="24" fill="#FFFFFF" /><text x="584" y="454" stroke="none">Lab trains</text>
+    <rect x="812" y="370" width="352" height="140" rx="24" fill="#0EA5E9" /><text x="988" y="454" stroke="none">New weights</text>
+    <path d="M360 440 H404 M386 422 L404 440 L386 458" fill="none" /><path d="M764 440 H808 M790 422 L808 440 L790 458" fill="none" />
+    <path d="M1076 366 V214 M1058 232 L1076 214 L1094 232" fill="none" />
+  </g>
+</svg>

@@ -9,7 +9,8 @@ coverAlt: "A lone dark figure walking out between rows of humming, blue-lit mach
 ---
 
 import SlideDeck from "@/components/SlideDeck.astro";
-import Sources from "@/slides/what-the-hell-is-taste/Sources.astro";
+import Sources from "@/components/Sources.astro";
+import { sources } from "@/slides/what-the-hell-is-taste/sources";
 import Slide01 from "@/slides/what-the-hell-is-taste/01-intro.mdx";
 import SlideB1 from "@/slides/what-the-hell-is-taste/b1-transformational-tool.mdx";
 import SlideB2 from "@/slides/what-the-hell-is-taste/b2-value.mdx";
@@ -42,4 +43,4 @@ export const slides = [
 
 <SlideDeck slides={slides} />
 
-<Sources />
+<Sources sources={sources} />

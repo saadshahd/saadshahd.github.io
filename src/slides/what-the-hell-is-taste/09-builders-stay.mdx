@@ -1,4 +1,5 @@
-import Cite from "@/slides/what-the-hell-is-taste/Cite.astro";
+import Cite from "@/components/Cite.astro";
+import { sources } from "@/slides/what-the-hell-is-taste/sources";
 
 ## Is my career shrinking?
 
@@ -6,7 +7,7 @@ import Cite from "@/slides/what-the-hell-is-taste/Cite.astro";
 
 <figure>
   <img src="/images/blog/what-the-hell-is-taste/09-insight-making.svg" alt="Insight leads to making, and making leads back to insight." />
-  <figcaption class="mt-2 text-center font-serif text-sm text-text-lighter">The insight-through-making loop<Cite id="ttft" /></figcaption>
+  <figcaption class="mt-2 text-center font-serif text-sm text-text-lighter">The insight-through-making loop<Cite sources={sources} id="ttft" /></figcaption>
 </figure>
 
 The new world brings new ceilings, new demands, and new highs you can reach.

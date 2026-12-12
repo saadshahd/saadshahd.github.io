@@ -1,10 +1,11 @@
-import Cite from "@/slides/what-the-hell-is-taste/Cite.astro";
+import Cite from "@/components/Cite.astro";
+import { sources } from "@/slides/what-the-hell-is-taste/sources";
 
 ## Can an agent have an insight?
 
-AlphaGo's Move 37<Cite id="move37" />: a human playing it had 1-in-10,000 odds.
+AlphaGo's Move 37<Cite sources={sources} id="move37" />: a human playing it had 1-in-10,000 odds.
 
-In May 2026, a model disproved an Erdős conjecture<Cite id="erdos" />.
+In May 2026, a model disproved an Erdős conjecture<Cite sources={sources} id="erdos" />.
 
 <p class="answer">Both count. Someone chose both goals.</p>
 

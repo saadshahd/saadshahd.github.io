@@ -1,0 +1,42 @@
+---
+title: "Why does my relation with agents feel alive?"
+date: 2026-12-12
+draft: true
+format: "deck"
+tags: ["ai", "engineering"]
+cover: "/images/blog/living-relation/cover.webp"
+coverAlt: "Two figures face each other in a misty, pillared hall, inside a loop of glowing gold pages that circles around them"
+---
+
+import SlideDeck from "@/components/SlideDeck.astro";
+import Sources from "@/components/Sources.astro";
+import { sources } from "@/slides/living-relation/sources";
+import Slide01 from "@/slides/living-relation/01-feel-alive.mdx";
+import SlideB1 from "@/slides/living-relation/b1-which-came-first.mdx";
+import SlideB2 from "@/slides/living-relation/b2-living-relation.mdx";
+import Slide03 from "@/slides/living-relation/03-two-clocks.mdx";
+import Slide04 from "@/slides/living-relation/04-who-learns-faster.mdx";
+import Slide05 from "@/slides/living-relation/05-what-it-showed-me.mdx";
+import Slide06 from "@/slides/living-relation/06-who-do-i-copy.mdx";
+import Slide07 from "@/slides/living-relation/07-should-i-resist.mdx";
+import Slide08 from "@/slides/living-relation/08-better-me.mdx";
+import Slide09 from "@/slides/living-relation/09-what-i-reject.mdx";
+import SlideEnd from "@/slides/living-relation/10-who-do-you-copy.mdx";
+
+export const slides = [
+  { kind: "beat", step: "Alive, not static", Content: Slide01 },
+  { kind: "background", step: "A loop, not a chain", Content: SlideB1 },
+  { kind: "background", step: "A history of meetings", Content: SlideB2 },
+  { kind: "beat", step: "Two clocks", Content: Slide03 },
+  { kind: "beat", step: "I learn faster", Content: Slide04 },
+  { kind: "beat", step: "Rules vs. habits", Content: Slide05 },
+  { kind: "beat", step: "Copy the stronger", Content: Slide06 },
+  { kind: "beat", step: "Adapt, don't resist", Content: Slide07 },
+  { kind: "beat", step: "Less attention, same bar", Content: Slide08 },
+  { kind: "beat", step: "Keep the human in", Content: Slide09 },
+  { kind: "beat", step: "Who do you copy?", Content: SlideEnd },
+];
+
+<SlideDeck slides={slides} />
+
+<Sources sources={sources} />
