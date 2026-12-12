@@ -9,13 +9,6 @@ export const sources: readonly Source[] = [
     url: "https://archive.org/details/treeofknowledget00matu",
   },
   {
-    key: "ibnkhaldun",
-    authors: "Ibn Khaldun",
-    title: "al-Muqaddima, part 2, chapter 23 (Arabic)",
-    site: "Wikisource",
-    url: "https://ar.wikisource.org/w/index.php?curid=5656",
-  },
-  {
     key: "culkin",
     authors: "John M. Culkin",
     title:
