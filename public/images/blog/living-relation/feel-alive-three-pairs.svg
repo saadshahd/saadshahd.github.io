@@ -1,12 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 744 380" role="img" aria-label="Three pairs, each changing the other: a people and its government, we and our food, I and the agent. The agent is the third case: I influence the agent, and it influences me.">
-<g font-family="system-ui, sans-serif" font-size="38" font-weight="600" fill="#0F172A" stroke="#0F172A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-<rect x="4" y="10" width="320" height="76" rx="20" fill="#FFFFFF"/><text x="164" y="61" stroke="none" text-anchor="middle">A people</text>
-<rect x="420" y="10" width="320" height="76" rx="20" fill="#FFFFFF"/><text x="580" y="61" stroke="none" text-anchor="middle">Its government</text>
-<path d="M334 32 Q372 -8 410 32 M406 14 L410 32 L393 28" fill="none"/><path d="M410 64 Q372 104 334 64 M338 82 L334 64 L351 68" fill="none"/>
-<rect x="4" y="140" width="320" height="76" rx="20" fill="#FFFFFF"/><text x="164" y="191" stroke="none" text-anchor="middle">We</text>
-<rect x="420" y="140" width="320" height="76" rx="20" fill="#FFFFFF"/><text x="580" y="191" stroke="none" text-anchor="middle">Our food</text>
-<path d="M334 162 Q372 122 410 162 M406 144 L410 162 L393 158" fill="none"/><path d="M410 194 Q372 234 334 194 M338 212 L334 194 L351 198" fill="none"/>
-<rect x="4" y="270" width="320" height="76" rx="20" fill="#F4C430"/><text x="164" y="321" stroke="none" text-anchor="middle" font-size="38">Human</text>
-<rect x="420" y="270" width="320" height="76" rx="20" fill="#F4C430"/><text x="580" y="321" stroke="none" text-anchor="middle">Agent</text>
-<path d="M334 292 Q372 252 410 292 M406 274 L410 292 L393 288" fill="none"/><path d="M410 324 Q372 364 334 324 M338 342 L334 324 L351 328" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" aria-label="Three pairs, each changing the other: a people and its government, we and our food, I and the agent. The agent is the third case: I influence the agent, and it influences me.">
+<g font-family="system-ui, sans-serif" font-size="30" font-weight="600" fill="#0F172A" stroke="#0F172A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#94A3B8" stroke-width="2">
+<rect x="4" y="10" width="260" height="60" rx="16" fill="#FFFFFF"/><text x="134" y="50" stroke="none" text-anchor="middle" fill="#334155" font-weight="500">A people</text>
+<rect x="356" y="10" width="260" height="60" rx="16" fill="#FFFFFF"/><text x="486" y="50" stroke="none" text-anchor="middle" fill="#334155" font-weight="500">Its government</text>
+<path d="M274 30 Q310 -2 346 30 M342 15 L346 30 L331 27" fill="none"/><path d="M346 50 Q310 82 274 50 M278 65 L274 50 L289 53" fill="none"/>
+</g>
+<g stroke="#94A3B8" stroke-width="2">
+<rect x="4" y="100" width="260" height="60" rx="16" fill="#FFFFFF"/><text x="134" y="140" stroke="none" text-anchor="middle" fill="#334155" font-weight="500">We</text>
+<rect x="356" y="100" width="260" height="60" rx="16" fill="#FFFFFF"/><text x="486" y="140" stroke="none" text-anchor="middle" fill="#334155" font-weight="500">Our food</text>
+<path d="M274 120 Q310 88 346 120 M342 105 L346 120 L331 117" fill="none"/><path d="M346 140 Q310 172 274 140 M278 155 L274 140 L289 143" fill="none"/>
+</g>
+<g>
+<rect x="4" y="190" width="260" height="60" rx="16" fill="#F4C430"/><text x="134" y="230" stroke="none" text-anchor="middle">Human</text>
+<rect x="356" y="190" width="260" height="60" rx="16" fill="#F4C430"/><text x="486" y="230" stroke="none" text-anchor="middle">Agent</text>
+<path d="M274 210 Q310 178 346 210 M342 195 L346 210 L331 207" fill="none"/><path d="M346 230 Q310 262 274 230 M278 245 L274 230 L289 233" fill="none"/>
+</g>
 </g></svg>
