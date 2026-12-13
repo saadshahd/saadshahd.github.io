@@ -21,7 +21,9 @@ const slideSources = import.meta.glob<string>("/src/slides/**/*.mdx", {
 
 function readableSource(body: string): string {
   const slidePaths = [
-    ...body.matchAll(/^import\s+\w+\s+from\s+["']@\/(slides\/[^"']+\.mdx)["'];?$/gm),
+    ...body.matchAll(
+      /^import\s+\w+\s+from\s+["']@\/(slides\/[^"']+\.mdx)["'];?$/gm,
+    ),
   ].map(([, path]) => `/src/${path}`);
   if (slidePaths.length === 0) return body;
 
@@ -45,6 +47,14 @@ function plainText(body: string): string {
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, "")
     .replace(/\n{2,}/g, "\n")
     .trim();
+}
+
+export function formatDate(date: Date): string {
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 }
 
 export function readingTime(body: string): string {

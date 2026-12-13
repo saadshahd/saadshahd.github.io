@@ -7,7 +7,7 @@ import Body from '@/components/typography/Body.astro';
 import Card from '@/components/Card.astro';
 import BadgeList from '@/components/BadgeList.astro';
 import Link from '@/components/Link.astro';
-import { mapTagToBadge, readingTime, excerpt } from '@/utils/blog';
+import { formatDate, mapTagToBadge, readingTime, excerpt } from '@/utils/blog';
 
 const posts = (await getCollection('blog'))
   .filter((post) => (import.meta.env.PROD ? !post.data.draft : true))
@@ -24,11 +24,7 @@ const posts = (await getCollection('blog'))
 
     <div class="grid gap-6">
       {posts.map((post) => {
-        const formattedDate = post.data.date.toLocaleDateString('en-US', {
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric',
-        });
+        const formattedDate = formatDate(post.data.date);
 
         const readTime = readingTime(post.body ?? '');
         const tagBadges = post.data.tags.map(mapTagToBadge);
