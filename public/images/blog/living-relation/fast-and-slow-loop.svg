@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" role="img" aria-label="A loop between me and the model. I'm fast at learning, live. The model is fast at performing, but slow at learning: it goes to the lab for new weights.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" role="img" aria-label="A loop between me and the agent. I'm fast at learning, live. The agent is fast at performing, but slow at learning: it goes to the lab for new weights.">
 <g font-family="system-ui, sans-serif" font-size="36" font-weight="600" fill="#0F172A" stroke="#0F172A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
 <circle cx="150" cy="180" r="70" fill="#F4C430"/>
 <text x="150" y="196" stroke="none" text-anchor="middle" font-size="32" font-weight="700">Human</text>
 <rect x="520" y="130" width="320" height="100" rx="20" fill="#FFFFFF"/>
-<text x="680" y="192" stroke="none" text-anchor="middle">The model</text>
+<text x="680" y="192" stroke="none" text-anchor="middle">The agent</text>
 <path d="M220 150 C320 90 420 90 512 150" fill="none" stroke="#F4C430" stroke-width="8"/><path d="M499 123 L512 150 L482 149" fill="none" stroke="#F4C430" stroke-width="8"/>
 <path d="M512 210 C420 270 320 270 228 210" fill="none" stroke="#F4C430" stroke-width="8"/><path d="M241 237 L228 210 L258 211" fill="none" stroke="#F4C430" stroke-width="8"/>
 <text x="150" y="300" stroke="none" text-anchor="middle">fast at learning</text>
