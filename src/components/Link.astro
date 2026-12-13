@@ -11,6 +11,7 @@ const link = cva(
         inline: 'text-secondary-dark border-b border-secondary-dark hover:text-text hover:border-text focus:ring-secondary',
         external: 'text-secondary-dark hover:text-text inline-flex items-center gap-1 focus:ring-secondary',
         rail: 'step-rail__link flex items-center gap-2 min-h-6 min-w-6 text-text-lighter focus:ring-secondary-dark',
+        bare: 'focus:ring-primary',
       },
       active: {
         true: 'text-text font-semibold',
@@ -35,6 +36,9 @@ type Props = VariantProps<typeof link> & {
 const { variant, active, href, class: className, external = false, trackClick = external } = Astro.props;
 const classes = cn(link({ variant, active }), className);
 
+// A nav label holds the width of its semibold active form, so the bar never shifts when the active page changes.
+const navLabel = variant === 'nav' ? await Astro.slots.render('default') : null;
+
 // External link attributes
 const externalAttrs = external ? {
   target: '_blank',
@@ -52,7 +56,9 @@ const currentPath = Astro.url.pathname;
   data-track-outbound={trackClick ? 'true' : undefined}
   data-track-destination={trackClick ? href : undefined}
   data-track-source={trackClick ? currentPath : undefined}
-><slot />{external && variant === 'external' && (
+>{navLabel === null ? <slot /> : (
+    <span class="inline-grid"><span class="col-start-1 row-start-1" set:html={navLabel} /><span class="col-start-1 row-start-1 invisible font-semibold" aria-hidden="true" set:html={navLabel} /></span>
+  )}{external && variant === 'external' && (
     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
     </svg>

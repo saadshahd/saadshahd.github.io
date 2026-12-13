@@ -190,12 +190,14 @@ import Link from '../components/Link.astro';
 
 ### Variants
 
-- `nav`: Navigation links with active state
+- `nav`: Navigation links with active state; each label keeps the width of its semibold active form, so the bar never shifts
 - `inline`: Content links with underline (default)
 - `external`: External links with icon
+- `rail`: Step-rail links in slide decks
+- `bare`: No text styling, for a link that wraps an image or logo
 
 ### Props
-- `variant?: 'nav' | 'inline' | 'external'`
+- `variant?: 'nav' | 'inline' | 'external' | 'rail' | 'bare'`
 - `href: string` - Required
 - `active?: boolean` - Active state (for nav variant)
 - `external?: boolean` - Opens in new tab
