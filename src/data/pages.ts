@@ -36,7 +36,7 @@ export const pages = {
     path: "/resume",
     title: "Resume - Saad Shahd",
     description:
-      "At Wise, Statsbomb, Eventtus and Instabug, I've built realtime distributed systems that scale by keeping rules apart from execution.",
+      "At Wise, Statsbomb, Eventtus and Instabug, we built realtime distributed systems that scale by keeping rules apart from execution.",
   },
   blog: {
     path: "/blog",
