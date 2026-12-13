@@ -102,7 +102,7 @@ Mermaid diagrams with custom theme using semantic node taxonomy (atomic/derived/
 **For Technical Recruiters:**
 - [Live portfolio](https://saadshahd.github.io) - deployed via GitHub Pages
 - [Case study: Statsbomb](https://saadshahd.github.io/portfolio/statsbomb) - 25-min read on real-time data collection
-- [About page](https://saadshahd.github.io/about) - 15 years production systems experience
+- [About page](https://saadshahd.github.io/about) - production systems experience
 
 ---
 

@@ -54,10 +54,10 @@
 4. **Humble learning orientation** - Ongoing exploration
 
    - "Still exploring what's possible"
-   - "Over 15 years, patterns emerged from production bugs"
+   - "Patterns emerged from production bugs"
 
 5. **Evidence-based confidence** - Proven through production
-   - "15 years", "production systems", "at Instabug, Statsbomb, and Wise"
+   - "production systems", "at Instabug, Statsbomb, and Wise"
 
 ### Do/Don't Table
 
