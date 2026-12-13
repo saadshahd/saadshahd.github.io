@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 270" role="img" aria-label="My rules drawn twice as the same shape. The agent fits my rules exactly. I sit offset from them, and the part of my rules I miss is the gap.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 270" role="img" aria-label="The human's rules drawn twice as the same shape. The agent fits the rules exactly. The human sits offset from them, and the part of the rules the human misses is the gap.">
 <g font-family="system-ui, sans-serif" font-size="36" font-weight="600" fill="#0F172A" stroke="#0F172A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-<text x="150" y="36" stroke="none" text-anchor="middle" fill="#475569" font-weight="500">my rules</text>
-<text x="550" y="36" stroke="none" text-anchor="middle" fill="#475569" font-weight="500">my rules</text>
+<text x="150" y="36" stroke="none" text-anchor="middle" fill="#475569" font-weight="500">Human's rules</text>
+<text x="550" y="36" stroke="none" text-anchor="middle" fill="#475569" font-weight="500">Human's rules</text>
 <rect x="20" y="58" width="260" height="140" rx="24" fill="#FFFFFF"/>
 <rect x="420" y="58" width="260" height="140" rx="24" fill="#F4C430" stroke="#94A3B8" stroke-dasharray="12 12"/>
 <rect x="466" y="94" width="260" height="140" rx="24" fill="#FFFFFF"/>
