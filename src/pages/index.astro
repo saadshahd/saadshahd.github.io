@@ -11,7 +11,8 @@ import Display from '../components/typography/Display.astro';
 import Body from '../components/typography/Body.astro';
 import Heading from '../components/typography/Heading.astro';
 import HeroBackdrop from '../components/HeroBackdrop.astro';
-import { formatDate, readingTime, publishedPosts } from '../utils/blog';
+import PostMeta from '../components/PostMeta.astro';
+import { publishedPosts } from '../utils/blog';
 
 const posts = await publishedPosts();
 ---
@@ -84,24 +85,15 @@ const posts = await publishedPosts();
     </div>
 
     <div class="grid gap-6 max-w-180">
-      {posts.map((post) => {
-        const formattedDate = formatDate(post.data.date);
-        const readTime = readingTime(post.body ?? '');
-
-        return (
-          <Card variant="blog" href={`/blog/${post.id}`}>
-            <Heading level={3} as="h3">
-              <span>{post.data.title}</span>
-            </Heading>
-            <div class="flex flex-wrap items-center gap-x-2 text-sm text-text-lighter mt-2">
-              <time datetime={post.data.date.toISOString()}>{formattedDate}</time>
-              <span aria-hidden="true">&middot;</span>
-              <span>~{readTime} read</span>
-            </div>
-            {post.data.description && <Body size="base" as="p" class="text-pretty mt-3">{post.data.description}</Body>}
-          </Card>
-        );
-      })}
+      {posts.map((post) => (
+        <Card variant="blog" href={`/blog/${post.id}`}>
+          <Heading level={3} as="h3">
+            <span>{post.data.title}</span>
+          </Heading>
+          <PostMeta post={post} />
+          {post.data.description && <Body size="base" as="p" class="text-pretty mt-3">{post.data.description}</Body>}
+        </Card>
+      ))}
     </div>
   </Container>
 
