@@ -19,12 +19,13 @@ const posts = (await getCollection('blog'))
 
 <Layout title="Saad Shahd - Software Engineer" disableAutoHideNav={true}>
   <Container width="default" spacing="hero" class="relative flex flex-col justify-center" style="z-index: 1;">
+    <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,45rem)_1fr]">
     <div class="w-full max-w-180">
       <Display level={1} as="h1" class="hero-title mb-6 leading-tight opacity-0">
         Systems will always fail. The work is making failure survivable.
       </Display>
       <Body size="lg" as="p" class="hero-value text-text-lighter mb-8 leading-relaxed opacity-0 max-w-150 text-pretty">
-        For fifteen years I chased the dream of systems that couldn't break. They broke anyway; at 2am, under load, randomly. So the question I'm sitting with these days is: when this fails, how fast can we see it, name it, and bring it back? The long journey proved to me that reliability doesn't mean the absence of failure. On the contrary it means how gracefully you carry it.
+        For fifteen years I chased systems that couldn't break. They broke anyway, at 2am, under load. Now I ask: when this fails, how fast can we see it, name it, and bring it back?
       </Body>
       <div class="hero-ctas flex flex-wrap gap-4 opacity-0">
         <Button variant="primary" size="md" href="/portfolio" trackLocation="hero">
@@ -36,6 +37,19 @@ const posts = (await getCollection('blog'))
           <span class="hidden sm:inline">Start a Conversation</span>
         </Button>
       </div>
+    </div>
+    <figure class="hidden lg:block" aria-label="A line drops when a system fails, then recovers: see it, name it, bring it back.">
+      <svg viewBox="0 0 400 250" role="img" aria-hidden="true" class="w-full">
+        <path d="M0 70 H60 L70 190 H270 L330 70 H400" fill="none" class="stroke-text-lighter" stroke-width="3" stroke-linejoin="round" />
+        {[[85, 190, 'See it'], [185, 190, 'Name it'], [310, 110, 'Bring it back']].map(([x, y, label], i) => (
+          <g>
+            <circle cx={x} cy={y} r="15" class="fill-primary stroke-text" stroke-width="2" />
+            <text x={x} y={Number(y) + 6} text-anchor="middle" class="fill-text text-base font-semibold">{i + 1}</text>
+            <text x={x} y="234" text-anchor="middle" class="fill-text text-base">{label}</text>
+          </g>
+        ))}
+      </svg>
+    </figure>
     </div>
   </Container>
 
