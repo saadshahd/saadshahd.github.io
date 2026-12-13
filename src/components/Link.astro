@@ -26,14 +26,11 @@ const link = cva(
 type Props = VariantProps<typeof link> & {
   href: string;
   class?: string;
+  /** Opens in a new tab and is tracked as an outbound click */
   external?: boolean;
-  /**
-   * Enable analytics tracking for this link (default: true for external links)
-   */
-  trackClick?: boolean;
 };
 
-const { variant, active, href, class: className, external = false, trackClick = external } = Astro.props;
+const { variant, active, href, class: className, external = false } = Astro.props;
 const classes = cn(link({ variant, active }), className);
 
 // A nav label holds the width of its semibold active form, so the bar never shifts when the active page changes.
@@ -54,9 +51,9 @@ const currentPath = Astro.url.pathname;
   href={href}
   class={classes}
   {...externalAttrs}
-  data-track-outbound={trackClick ? 'true' : undefined}
-  data-track-destination={trackClick ? href : undefined}
-  data-track-source={trackClick ? currentPath : undefined}
+  data-track-outbound={external ? 'true' : undefined}
+  data-track-destination={external ? href : undefined}
+  data-track-source={external ? currentPath : undefined}
 >{navLabel === null ? <slot /> : (
     <span class="inline-grid"><span class="col-start-1 row-start-1" set:html={navLabel} /><span class="col-start-1 row-start-1 invisible font-semibold" aria-hidden="true" set:html={navLabel} /></span>
   )}{external && variant === 'external' && (
