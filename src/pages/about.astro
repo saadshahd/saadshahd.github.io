@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { pages } from '@/data/pages';
 import Container from '../components/Container.astro';
 import Button from '../components/Button.astro';
 import Heading from '../components/typography/Heading.astro';
@@ -25,7 +26,7 @@ const domainsItems = [
 ];
 ---
 
-<Layout title="About - Saad Shahd">
+<Layout {...pages.about}>
   <Container width="narrow">
     <Heading level={1} as="h1" class="mb-16"><span>About</span></Heading>
 

@@ -1,3 +1,5 @@
+import { getCollection, type CollectionEntry } from "astro:content";
+
 // A deck post's body only imports its slides; the words a reader reads live in those files.
 const slideSources = import.meta.glob<string>("/src/slides/**/*.mdx", {
   query: "?raw",
@@ -93,5 +95,37 @@ export function wholeSentences(text: string, max = 170): string {
       (kept, s) => (kept && (kept + s).length > max ? kept : kept + s),
       "",
     )
+    .trim();
+}
+
+// Posts a reader can open, newest first; drafts show only in dev.
+export async function publishedPosts(): Promise<CollectionEntry<"blog">[]> {
+  const posts: CollectionEntry<"blog">[] = await getCollection("blog");
+  return posts
+    .filter((post) => (import.meta.env.PROD ? !post.data.draft : true))
+    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+}
+
+// Link previews need a line even when a post shows none under its title.
+export function summary(post: CollectionEntry<"blog">): string {
+  return post.data.description ?? excerpt(post.body ?? "", 100, 160);
+}
+
+// A post's words as plain markdown, in reading order, with no component
+// markup. A component's `paras` strings (FigureStory) stay as paragraphs.
+export function markdown(body: string, site: URL): string {
+  return readableSource(body)
+    .replace(/^import\s.+$/gm, "")
+    .replace(/\{\/\*[\s\S]*?\*\/\}/g, "")
+    .replace(/<[A-Z][^>]*\/>/g, (component) =>
+      [...component.matchAll(/paras:\s*\[([\s\S]*?)\]/g)]
+        .flatMap(([, list]) =>
+          [...(list ?? "").matchAll(/"((?:[^"\\]|\\.)*)"/g)].map(([, s]) => s),
+        )
+        .join("\n\n"),
+    )
+    .replace(/<\/?[a-zA-Z][^>]*>/g, "")
+    .replace(/\]\(\//g, `](${new URL("/", site).href}`)
+    .replace(/\n{3,}/g, "\n\n")
     .trim();
 }

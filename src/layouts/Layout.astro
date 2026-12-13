@@ -1,60 +1,34 @@
 ---
+import type { ComponentProps } from 'astro/types';
 import { ClientRouter } from 'astro:transitions';
 import { Font } from 'astro:assets';
 import Link from '../components/Link.astro';
 import SSLogo from '../components/SSLogo.astro';
 import BottomTabBar from '../components/navigation/BottomTabBar.astro';
 import TabItem from '../components/navigation/TabItem.astro';
+import SeoHead from '../components/SeoHead.astro';
 import { House, BriefcaseBusiness, VenetianMask, Atom, Send } from '@lucide/astro';
 import '../styles/global.css';
 import '../styles/animations.css';
 
-interface Props {
-  title: string;
-  description?: string;
-  ogImage?: string;
+type Props = ComponentProps<typeof SeoHead> & {
   disableAutoHideNav?: boolean;
-}
+};
 
-const {
-  title,
-  description = 'Systems will always fail. How do you make failure recoverable instead of catastrophic? Notes on resilient architecture, drawn from production.',
-  ogImage = '/og-image.png',
-  disableAutoHideNav = false
-} = Astro.props;
+const { disableAutoHideNav = false, ...seo } = Astro.props;
 
 const currentPath = Astro.url.pathname;
-const canonicalURL = new URL(currentPath, Astro.site);
-const ogImageURL = new URL(ogImage, Astro.site);
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- SEO -->
-    <title>{title}</title>
-    <link rel="canonical" href={canonicalURL} />
-    <meta name="author" content="Saad Shahd" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Saad Shahd" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImageURL} />
-    <meta property="og:url" content={canonicalURL} />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImageURL} />
+    <SeoHead {...seo} />
 
     <!-- Fonts -->
     <Font cssVariable="--font-sans" preload />

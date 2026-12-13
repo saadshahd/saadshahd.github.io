@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { pages } from '@/data/pages';
 import Container from '../components/Container.astro';
 import Card from '../components/Card.astro';
 import Badge from '../components/Badge.astro';
@@ -8,7 +9,7 @@ import Heading from '../components/typography/Heading.astro';
 import Body from '../components/typography/Body.astro';
 ---
 
-<Layout title="Portfolio - Saad Shahd">
+<Layout {...pages.portfolio}>
   <Container width="default">
     <Heading level={1} as="h1" class="mb-2">Portfolio</Heading>
     <Body size="lg" as="p" class="text-text-lighter mb-8">Selected case studies showcasing technical depth and impact</Body>

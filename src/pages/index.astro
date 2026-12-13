@@ -1,6 +1,6 @@
 ---
-import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import { pages } from '@/data/pages';
 import Container from '../components/Container.astro';
 import Button from '../components/Button.astro';
 import Card from '../components/Card.astro';
@@ -11,14 +11,12 @@ import Display from '../components/typography/Display.astro';
 import Body from '../components/typography/Body.astro';
 import Heading from '../components/typography/Heading.astro';
 import HeroBackdrop from '../components/HeroBackdrop.astro';
-import { formatDate, readingTime } from '../utils/blog';
+import { formatDate, readingTime, publishedPosts } from '../utils/blog';
 
-const posts = (await getCollection('blog'))
-  .filter((post) => (import.meta.env.PROD ? !post.data.draft : true))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const posts = await publishedPosts();
 ---
 
-<Layout title="Saad Shahd - Software Engineer" disableAutoHideNav={true}>
+<Layout {...pages.home} disableAutoHideNav={true}>
   <Container width="default" spacing="hero" class="grid content-center items-center gap-12 pt-8 pb-16 md:pt-24 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_26rem]">
     <div class="max-w-180">
       <Display level={1} as="h1" class="hero-title mb-6 leading-tight opacity-0">

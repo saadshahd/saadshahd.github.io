@@ -1,12 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { pages } from '@/data/pages';
 import Container from '../components/Container.astro';
 import Heading from '../components/typography/Heading.astro';
 import Body from '../components/typography/Body.astro';
 import Link from '../components/Link.astro';
 ---
 
-<Layout title="Contact - Saad Shahd" disableAutoHideNav={true}>
+<Layout {...pages.contact} disableAutoHideNav={true}>
   <Container width="narrow" spacing="none" class="py-12">
     <Heading level={1} as="h1" class="mb-16"><span>Get in Touch</span></Heading>
     <Body size="lg" as="p" class="text-text-lighter mb-16 leading-normal">

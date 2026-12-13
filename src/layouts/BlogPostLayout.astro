@@ -24,7 +24,13 @@ const { title, description, summary, date, readingTime, cover, coverAlt, format 
 const formattedDate = formatDate(date);
 ---
 
-<Layout title={`${title} - Saad Shahd`} description={summary}>
+<Layout
+  title={`${title} - Saad Shahd`}
+  description={summary}
+  image={cover}
+  imageAlt={coverAlt}
+  article={{ headline: title, published: date }}
+>
   <article>
     <Container width="default" spacing="default" as="div">
       <div class="blog-column">

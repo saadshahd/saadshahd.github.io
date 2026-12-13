@@ -1,0 +1,62 @@
+---
+// SeoHead - title, description, canonical URL, Open Graph, Twitter card and
+// schema.org JSON-LD for one page. An article adds a BlogPosting.
+import { person } from '@/data/person';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  article?: { headline: string; published: Date };
+}
+
+const { title, description, image = '/og-image.png', imageAlt, article } = Astro.props;
+
+const site = new URL('/', Astro.site).href;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const imageURL = new URL(image, Astro.site).href;
+const personId = `${site}#person`;
+
+const graph = [
+  { '@type': 'Person', '@id': personId, url: site, ...person },
+  { '@type': 'WebSite', '@id': `${site}#website`, url: site, name: person.name, author: { '@id': personId } },
+  ...(article
+    ? [{
+        '@type': 'BlogPosting',
+        headline: article.headline,
+        description,
+        image: imageURL,
+        datePublished: article.published.toISOString(),
+        url: canonical,
+        mainEntityOfPage: canonical,
+        author: { '@id': personId },
+      }]
+    : []),
+];
+// "<" escaped so text inside the JSON cannot close the script element.
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="author" content={person.name} />
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+
+<meta property="og:type" content={article ? 'article' : 'website'} />
+<meta property="og:site_name" content={person.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageURL} />
+{imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+{article && <meta property="article:published_time" content={article.published.toISOString()} />}
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageURL} />
+{imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
+
+<script type="application/ld+json" is:inline set:html={jsonLd} />

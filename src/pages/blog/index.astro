@@ -1,17 +1,15 @@
 ---
-import { getCollection } from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
+import { pages } from '@/data/pages';
 import Container from '@/components/Container.astro';
 import Heading from '@/components/typography/Heading.astro';
 import Body from '@/components/typography/Body.astro';
 import Card from '@/components/Card.astro';
 import Link from '@/components/Link.astro';
 import PostMeta from '@/components/PostMeta.astro';
-import { excerpt, wholeSentences } from '@/utils/blog';
+import { excerpt, wholeSentences, publishedPosts } from '@/utils/blog';
 
-const posts = (await getCollection('blog'))
-  .filter((post) => (import.meta.env.PROD ? !post.data.draft : true))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const posts = await publishedPosts();
 
 const entries = posts.map((post) => {
   const body = post.body ?? '';
@@ -23,7 +21,7 @@ const entries = posts.map((post) => {
 });
 ---
 
-<Layout title="Blog - Saad Shahd">
+<Layout {...pages.blog}>
   <Container width="default" spacing="default">
    <div class="blog-column">
     <Heading level={1} as="h1" class="mb-4"><span>Blog</span></Heading>
