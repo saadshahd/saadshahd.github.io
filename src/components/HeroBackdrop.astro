@@ -1,0 +1,75 @@
+---
+/**
+ * HeroBackdrop - the hero's fall line: steady, a drop at 2am, then see it,
+ * name it, bring it back. Beside the text from 1280px, under the buttons below.
+ */
+const level = 60;
+const floor = 240;
+const line = `M0 ${level} H60 L66 ${floor} H330 L420 ${level} H480`;
+const steps = [
+  { n: '01', text: 'See it', x: 82, y: floor - 20, anchor: 'start' },
+  { n: '02', text: 'Name it', x: 200, y: floor - 20, anchor: 'start' },
+  { n: '03', text: 'Bring it back', x: 472, y: level - 18, anchor: 'end' },
+];
+const boxes = [
+  'absolute inset-y-[14%] right-8 hidden w-[36%] xl:block',
+  'absolute inset-x-4 bottom-6 h-56 md:inset-x-8 xl:hidden',
+];
+const display = 'font-family: var(--font-family-display);';
+---
+
+<div class="hero-backdrop pointer-events-none absolute inset-0" aria-hidden="true">
+  {boxes.map((box) => (
+    <div class={box}>
+      <svg class="h-full w-full" viewBox="0 0 480 300" preserveAspectRatio="xMaxYMid meet">
+        <line x1="0" x2="480" y1={level} y2={level} class="stroke-neutral" stroke-width="1.5" stroke-dasharray="6 6" />
+        <path d={line} pathLength="1" class="hb-line stroke-secondary-dark" fill="none" stroke-width="4" stroke-linejoin="round" />
+        <text x="78" y={level + 28} class="hb-label fill-text-lighter font-mono" font-size="14">2am, under load</text>
+        {steps.map(({ n, text, x, y, anchor }) => (
+          <g class="hb-label" text-anchor={anchor}>
+            <text x={x} y={y - 30} class="fill-text-lighter font-mono" font-size="13">{n}</text>
+            <text x={x} y={y} class="fill-text" font-size="28" font-weight="700" style={display}>{text}</text>
+          </g>
+        ))}
+      </svg>
+    </div>
+  ))}
+</div>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .hb-line {
+      stroke-dasharray: 1;
+      stroke-dashoffset: calc(1 - var(--hb-shown, 0));
+    }
+
+    .hb-label {
+      opacity: var(--hb-shown, 0);
+    }
+  }
+</style>
+
+<script>
+  import { animate } from 'motion';
+  import { egyptianEasing, prefersReducedMotion } from '@/utils/animations';
+
+  // when each label shows, as a share of the line drawn: the drop, the floor twice, the climb
+  const labelAt = [0.08, 0.25, 0.5, 0.85];
+  const start = 1;
+  const duration = 2;
+
+  // the stylesheet holds the start frame, so each step writes inline style, which wins over it
+  function reveal(el: SVGElement, at: number, seconds: number, ease?: typeof egyptianEasing.water) {
+    animate(0, 1, { duration: seconds, delay: at, ease, onUpdate: (v) => el.style.setProperty('--hb-shown', String(v)) });
+  }
+
+  function animateFallLine() {
+    if (prefersReducedMotion()) return;
+    for (const svg of document.querySelectorAll('.hero-backdrop svg')) {
+      reveal(svg.querySelector('.hb-line')!, start, duration, egyptianEasing.water);
+      svg.querySelectorAll<SVGElement>('.hb-label').forEach((label, i) => reveal(label, start + labelAt[i] * duration, 0.4));
+    }
+  }
+
+  document.addEventListener('astro:page-load', animateFallLine);
+</script>
