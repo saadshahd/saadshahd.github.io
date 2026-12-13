@@ -1,63 +1,52 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from '@/layouts/Layout.astro';
 import { pages } from '@/data/pages';
-import Container from '../components/Container.astro';
-import Card from '../components/Card.astro';
-import Badge from '../components/Badge.astro';
-import BadgeList from '../components/BadgeList.astro';
-import Heading from '../components/typography/Heading.astro';
-import Body from '../components/typography/Body.astro';
+import Container from '@/components/Container.astro';
+import Heading from '@/components/typography/Heading.astro';
+import Body from '@/components/typography/Body.astro';
+import Link from '@/components/Link.astro';
 ---
 
 <Layout {...pages.portfolio}>
-  <Container width="default">
-    <Heading level={1} as="h1" class="mb-2">Portfolio</Heading>
-    <Body size="lg" as="p" class="text-text-lighter mb-8">{pages.portfolio.description}</Body>
+  <Container width="default" spacing="default">
+   <div class="blog-column">
+    <Heading level={1} as="h1" class="mb-4"><span>Portfolio</span></Heading>
+    <Body size="base" as="p" class="text-text-lighter mb-12">{pages.portfolio.description}</Body>
 
-    <div class="grid gap-8 md:gap-16">
-      <!-- Statsbomb Case Study -->
-      <Card variant="case-study" href="/portfolio/statsbomb">
-        <div class="p-8">
-          <Heading level={3} as="h2" class="mb-4">Statsbomb Collection</Heading>
-          <Body size="base" as="p" class="text-text-lighter mb-6 leading-relaxed">
-            How do you scale real-time sports data collection when matches—and mistakes—never stop?
-            Week one partnership: Ali dictated rules, I typed configuration, collectors thanked us. We built recovery into collection tools—replayable events, correctable state—gave product managers ownership through configuration, scaled to 5000+ collectors across sports. Architecture emerged over three years. Team building took longer—by the time ownership became distributed, I'd left Egypt. Lesson: sustainable systems need teams, not just separation.
-          </Body>
-          <BadgeList
-            badges={[
-              { label: "Real-Time Data Collection", variant: "category" },
-              { label: "State Machines", variant: "status" },
-              { label: "Configuration-Driven", variant: "skill" }
-            ]}
-          />
-        </div>
-      </Card>
+    <article class="border-t-2 border-primary pt-8 pb-12 flex flex-col gap-4">
+      <p class="flex flex-wrap items-center gap-x-2 text-xs text-text-lighter">
+        <span class="font-semibold uppercase tracking-wider text-secondary-dark">Case study</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>2018–2022</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>25 min read</span>
+      </p>
+      <Heading level={1} as="h2">How do you scale real-time sports data collection when matches&#8288;—and mistakes&#8288;—never stop?</Heading>
+      <p><Link href="/portfolio/statsbomb" variant="external">Statsbomb Collection <span aria-hidden="true">&rarr;</span></Link></p>
+      <img
+        src="/images/statsbomb/collectors-at-work.webp"
+        alt="Collectors processing live matches with dual monitors in Cairo collection center"
+        width="1024"
+        height="534"
+        class="w-full aspect-[2/1] object-cover rounded-lg my-2"
+      />
+      <Body size="base" as="p" class="text-text-lighter">
+        We built recovery into collection tools—replayable events, correctable state—gave product managers ownership through configuration, scaled to 5000+ collectors across sports. Lesson: sustainable systems need teams, not just separation.
+      </Body>
+    </article>
 
-      <!-- Future Case Study Placeholder 1 -->
-      <Card variant="case-study">
-        <div class="p-8 opacity-50">
-          <Heading level={3} as="h2" class="mb-4"><span>Wise Editorial Platform</span></Heading>
-          <Body size="base" as="p" class="text-text-lighter mb-6 leading-relaxed">
-            How do 20 teams collaborate on wise.com without friction or incorrectness?
-            Building editorial infrastructure that handles global→local fintech complexity—regulations differ by market, offerings vary by country, cultural nuances matter.
-            The challenge is architectural: coherence at scale while preserving developer experience. Puck and Payload became foundations for structured flexibility—schema-driven boundaries let teams compose freely without breaking each other.
-            Still exploring what content collaboration looks like at 16M+ customer scale.
-          </Body>
-          <BadgeList
-            badges={[
-              { label: "Multi-Team Collaboration", variant: "category" },
-              { label: "Content Governance", variant: "category" },
-              { label: "Puck", variant: "status" },
-              { label: "Payload", variant: "status" },
-              { label: "Structured Flexibility", variant: "skill" }
-            ]}
-            class="mb-4"
-          />
-          <Body size="sm" as="div" class="text-text-lighter">
-            Coming soon...
-          </Body>
-        </div>
-      </Card>
-    </div>
+    <article class="border-t border-primary/40 pt-8 pb-12 flex flex-col gap-4">
+      <p class="text-xs font-semibold uppercase tracking-wider text-text-light">In progress</p>
+      <Heading level={2} as="h2">How do 20 teams collaborate on wise.com without friction or incorrectness?</Heading>
+      <p class="text-base font-medium text-text-light">Wise Editorial Platform</p>
+      <Body size="base" as="p" class="text-text-lighter">
+        Schema-driven boundaries let teams compose freely without breaking each other. Still exploring what content collaboration looks like at 16M+ customer scale.
+      </Body>
+    </article>
+
+    <Body size="base" as="p" class="text-text-lighter">
+      Wrestling with something similar? <Link href="/contact" variant="inline">Start a conversation &rarr;</Link>
+    </Body>
+   </div>
   </Container>
 </Layout>

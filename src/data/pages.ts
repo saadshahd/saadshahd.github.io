@@ -19,7 +19,7 @@ export const pages = {
   portfolio: {
     path: "/portfolio",
     title: "Portfolio - Saad Shahd",
-    description: "Selected case studies showcasing technical depth and impact",
+    description: "Selected case studies",
   },
   statsbomb: {
     path: "/portfolio/statsbomb",
