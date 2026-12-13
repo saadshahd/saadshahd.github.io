@@ -1,0 +1,16 @@
+---
+// One job on one line: the company in display type, then its title and dates.
+interface Props {
+  company: string;
+  title: string;
+  dates: string;
+  class?: string;
+}
+
+const { company, title, dates, class: className } = Astro.props;
+---
+
+<p class:list={['flex flex-wrap items-baseline gap-x-3', className]}>
+  <span class="text-xl md:text-2xl text-text" style="font-family: var(--font-family-display);">{company}</span>
+  <span class="text-sm text-text-lighter">{title} &middot; {dates}</span>
+</p>

@@ -45,10 +45,11 @@ const externalAttrs = external ? {
   rel: 'noopener noreferrer'
 } : {};
 
-// Current page path for tracking source. The tracking script sits flush against </a>: any whitespace there renders as a space before the punctuation that follows a link.
+// Current page path for tracking source.
 const currentPath = Astro.url.pathname;
 ---
 
+{/* The tracking script sits flush against </a>: any whitespace there renders as a space before the punctuation that follows a link. */}
 <a
   href={href}
   class={classes}
