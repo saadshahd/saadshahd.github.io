@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, readingTime, slideCount } from '@/utils/blog';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const body = post.body ?? '';
+const isDeck = post.data.format === 'deck';
+const kind = isDeck ? `${slideCount(body)} slides` : `${readingTime(body)} read`;
+---
+
+<p class="flex flex-wrap items-center gap-x-2 text-xs text-text-lighter">
+  <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+  <span aria-hidden="true">&middot;</span>
+  <span class:list={[isDeck && 'font-semibold uppercase tracking-wider text-secondary-dark']}>{kind}</span>
+</p>

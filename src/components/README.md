@@ -155,9 +155,10 @@ import Link from '../components/Link.astro';
 - `case-study`: Large card with hover lift animation (for portfolio items)
 - `blog`: Compact card with border hover (for blog posts)
 - `minimal`: Clean bordered card (default)
+- `row`: Borderless list row; its hover surface reaches 1rem past the text column
 
 ### Props
-- `variant?: 'case-study' | 'blog' | 'minimal'`
+- `variant?: 'case-study' | 'blog' | 'minimal' | 'row'`
 - `href?: string` - Makes entire card clickable
 - `class?: string` - Additional classes
 
@@ -229,7 +230,7 @@ import Link from '../components/Link.astro';
 
 - `skill`: Amber background (for skills like TypeScript, Rust)
 - `category`: Blue background (for categories like Architecture, Performance) - default
-- `status`: Cyan background (for status like Featured, New)
+- `status`: Emerald green background (for status like Featured, New)
 
 ### Props
 - `variant?: 'skill' | 'category' | 'status'`

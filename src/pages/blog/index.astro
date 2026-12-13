@@ -6,7 +6,8 @@ import Heading from '@/components/typography/Heading.astro';
 import Body from '@/components/typography/Body.astro';
 import Card from '@/components/Card.astro';
 import Link from '@/components/Link.astro';
-import { formatDate, readingTime, excerpt, slideCount, wholeSentences } from '@/utils/blog';
+import PostMeta from '@/components/PostMeta.astro';
+import { excerpt, wholeSentences } from '@/utils/blog';
 
 const posts = (await getCollection('blog'))
   .filter((post) => (import.meta.env.PROD ? !post.data.draft : true))
@@ -17,8 +18,6 @@ const entries = posts.map((post) => {
   return {
     post,
     href: `/blog/${post.id}`,
-    date: formatDate(post.data.date),
-    kind: post.data.format === 'deck' ? `${slideCount(body)} slides` : `${readingTime(body)} read`,
     lead: post.data.description ?? wholeSentences(excerpt(body)),
   };
 });
@@ -39,11 +38,7 @@ const entries = posts.map((post) => {
         <div class="p-6 md:p-8 flex flex-col gap-3">
           <p class="text-xs font-semibold uppercase tracking-wider text-secondary-dark">Latest</p>
           <Heading level={2} as="h2"><span>{e.post.data.title}</span></Heading>
-          <p class="flex flex-wrap items-center gap-x-2 text-xs text-text-lighter">
-                <time datetime={e.post.data.date.toISOString()}>{e.date}</time>
-                <span aria-hidden="true">&middot;</span>
-                <span class:list={[e.post.data.format === 'deck' && 'font-semibold uppercase tracking-wider text-secondary-dark']}>{e.kind}</span>
-              </p>
+          <PostMeta post={e.post} />
           <Body size="base" as="p" class="text-text-lighter">{e.lead}</Body>
         </div>
       </Card>
@@ -51,13 +46,9 @@ const entries = posts.map((post) => {
     <ol class="border-t border-primary/40">
       {entries.slice(1).map((e) => (
         <li class="border-b border-primary/40">
-          <Card variant="minimal" href={e.href} class="grid grid-cols-[1fr_6rem] sm:grid-cols-[1fr_10rem] gap-5 items-start bg-transparent border-0 shadow-none hover:shadow-none rounded-lg -mx-4 px-4 py-7 hover:bg-surface/60">
+          <Card variant="row" href={e.href} class="grid grid-cols-[1fr_6rem] sm:grid-cols-[1fr_10rem] gap-5 items-start">
             <div class="flex flex-col gap-2">
-              <p class="flex flex-wrap items-center gap-x-2 text-xs text-text-lighter">
-                <time datetime={e.post.data.date.toISOString()}>{e.date}</time>
-                <span aria-hidden="true">&middot;</span>
-                <span class:list={[e.post.data.format === 'deck' && 'font-semibold uppercase tracking-wider text-secondary-dark']}>{e.kind}</span>
-              </p>
+              <PostMeta post={e.post} />
               <Heading level={3} as="h2"><span>{e.post.data.title}</span></Heading>
               <Body size="sm" as="p" class="text-text-lighter">{e.lead}</Body>
             </div>
