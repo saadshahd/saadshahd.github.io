@@ -1,9 +1,8 @@
 import { frontmatter as statsbomb } from "@/pages/portfolio/statsbomb.mdx";
 
-// Every indexed page outside the blog collection. Home, Portfolio, Blog and
-// Contact show their description as their lead text; About and Resume quote
-// the start of theirs, so change both together. The sitemap and llms.txt list
-// these pages, so a page left out here stays unlisted.
+// Every indexed page outside the blog collection. Each page shows its
+// description in its lead text. The sitemap and llms.txt list these pages, so
+// a page left out here stays unlisted.
 export interface Page {
   path: string;
   title: string;
