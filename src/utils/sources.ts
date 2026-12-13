@@ -5,6 +5,8 @@ export interface Source {
   title: string;
   url: string;
   authors?: string;
+  /** Year, venue or edition: shown under the title, outside the link. */
+  detail?: string;
   site?: string;
 }
 
