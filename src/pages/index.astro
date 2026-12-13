@@ -4,17 +4,26 @@ import { pages } from '@/data/pages';
 import Container from '../components/Container.astro';
 import Button from '../components/Button.astro';
 import Card from '../components/Card.astro';
-import BadgeList from '../components/BadgeList.astro';
 import Link from '../components/Link.astro';
-import SectionDivider from '../components/SectionDivider.astro';
+import PostMeta from '../components/PostMeta.astro';
 import Display from '../components/typography/Display.astro';
 import Body from '../components/typography/Body.astro';
 import Heading from '../components/typography/Heading.astro';
 import HeroBackdrop from '../components/HeroBackdrop.astro';
-import PostMeta from '../components/PostMeta.astro';
-import { publishedPosts } from '../utils/blog';
+import { publishedPosts, lead } from '../utils/blog';
 
-const posts = await publishedPosts();
+const [latest, ...earlier] = await publishedPosts();
+
+// From the resume; Statsbomb opens into its case study.
+const roles = [
+  { company: 'Wise', title: 'Senior Software Engineer', dates: '2022 – now' },
+  { company: 'Statsbomb', title: 'Founding Engineer', dates: '2018 – 2022', caseStudy: '/portfolio/statsbomb' },
+  { company: 'Eventtus', title: 'Frontend Technical Lead', dates: '2017 – 2018' },
+  { company: 'Instabug', title: 'Senior Frontend Engineer', dates: '2015 – 2016' },
+];
+
+const label = 'text-xs font-semibold uppercase tracking-wider text-secondary-dark';
+const display = 'font-family: var(--font-family-display);';
 ---
 
 <Layout {...pages.home} disableAutoHideNav={true}>
@@ -40,75 +49,91 @@ const posts = await publishedPosts();
     <HeroBackdrop />
   </Container>
 
-  <Container width="default" spacing="default" as="section" aria-labelledby="selected-work">
-    <SectionDivider spacing="major" />
-    <div class="max-w-180 mb-8">
-      <p class="text-sm text-text-lighter font-medium uppercase tracking-wide mb-2">Selected Work</p>
-      <Heading level={2} as="h2" id="selected-work" class="mb-3">
-        <span>Where the failure became the design.</span>
-      </Heading>
-      <Body size="base" as="p" class="text-text-lighter max-w-150 text-pretty">
-        One system, told honestly&mdash;origins, the bottleneck, the 2am test, and what I'd change.
-      </Body>
-    </div>
-
-    <Card variant="case-study" href="/portfolio/statsbomb" class="p-6 md:p-8 max-w-180">
-      <p class="text-sm text-text-lighter font-medium uppercase tracking-wide mb-2">Case Study &middot; 2018&ndash;2022</p>
-      <Heading level={3} as="h3" class="mb-3">
-        <span>Statsbomb: Real-Time Data Collection</span>
-      </Heading>
-      <Body size="base" as="p" class="text-text-lighter mb-4 max-w-150 text-pretty">
-        How do you let thousands of collectors capture a live match concurrently without choosing between speed and correctness? We built it from week-one sketches with Ali to the collection infrastructure Hudl bought in 2024.
-      </Body>
-      <BadgeList
-        size="xs"
-        badges={[
-          { label: 'Real-Time Data Collection', variant: 'category' },
-          { label: 'State Machines', variant: 'status' },
-          { label: 'Stream Processing', variant: 'status' },
-          { label: 'Distributed Teams', variant: 'skill' },
-        ]}
-      />
-    </Card>
-  </Container>
-
-  <Container width="default" spacing="default" as="section" aria-labelledby="writing">
-    <SectionDivider spacing="major" />
-    <div class="max-w-180 mb-8 flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <p class="text-sm text-text-lighter font-medium uppercase tracking-wide mb-2">Writing</p>
-        <Heading level={2} as="h2" id="writing">
-          <span>Questions worth sitting with.</span>
-        </Heading>
+  <Container width="default" spacing="none" class="py-16 md:py-24">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div class="flex flex-col gap-3">
+        <p class={label}>Writing</p>
+        <Heading level={2} as="h2"><span>Questions worth sitting with.</span></Heading>
       </div>
       <Link href="/blog" variant="inline" class="text-sm">All writing &rarr;</Link>
     </div>
 
-    <div class="grid gap-6 max-w-180">
-      {posts.map((post) => (
-        <Card variant="blog" href={`/blog/${post.id}`}>
-          <Heading level={3} as="h3">
-            <span>{post.data.title}</span>
-          </Heading>
-          <PostMeta post={post} />
-          {post.data.description && <Body size="base" as="p" class="text-pretty mt-3">{post.data.description}</Body>}
-        </Card>
+    {latest && (
+      <Card variant="case-study" href={`/blog/${latest.id}`} class="group">
+        <div class="relative">
+          {latest.data.cover && (
+            <img src={latest.data.cover} alt={latest.data.coverAlt ?? ''} class="w-full aspect-[4/3] sm:aspect-[21/9] object-cover" />
+          )}
+          <div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-text/90 via-text/50 to-transparent px-6 pb-6 pt-24 md:px-10 md:pb-10 flex flex-col gap-3">
+            <p class="text-xs font-semibold uppercase tracking-wider text-primary">Latest</p>
+            <span class="text-2xl md:text-4xl leading-tight text-surface max-w-180 text-balance" style={display}>{latest.data.title}</span>
+          </div>
+        </div>
+        <div class="p-6 md:px-10 md:py-6 grid gap-3 md:grid-cols-[14rem_minmax(0,1fr)] md:items-baseline">
+          <PostMeta post={latest} />
+          <Body size="base" as="p" class="text-pretty max-w-150">{lead(latest)}</Body>
+        </div>
+      </Card>
+    )}
+
+    <ol class="mt-6 grid md:grid-cols-3 gap-x-8">
+      {earlier.map((post, i) => (
+        <li class="border-t border-primary/40">
+          <Card variant="row" href={`/blog/${post.id}`} class="group mx-0 px-0 py-5 hover:bg-transparent grid grid-cols-[2.5rem_minmax(0,1fr)] gap-2">
+            <span class="font-mono text-sm text-text-lighter pt-1">{String(i + 2).padStart(2, '0')}</span>
+            <span class="flex flex-col gap-2">
+              <span class="text-lg md:text-xl leading-snug text-text group-hover:text-secondary-dark transition-colors text-balance" style={display}>{post.data.title}</span>
+              <PostMeta post={post} />
+            </span>
+          </Card>
+        </li>
       ))}
-    </div>
+    </ol>
   </Container>
 
-  <Container width="default" spacing="default" as="section" aria-labelledby="contact-cta">
-    <SectionDivider spacing="major" />
-    <div class="max-w-180">
-      <Heading level={2} as="h2" id="contact-cta" class="mb-3">
-        <span>What does failure look like in your systems?</span>
-      </Heading>
-      <Body size="base" as="p" class="text-text-lighter mb-6 max-w-150 text-pretty">
+  <Container width="default" spacing="none" class="py-16 md:py-24 grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+    <div class="flex flex-col gap-4">
+      <p class={label}>Selected Work</p>
+      <Heading level={2} as="h2"><span>Where the failure became the design.</span></Heading>
+      <Body size="base" as="p" class="text-pretty">
+        One system, told honestly&mdash;origins, the bottleneck, the 2am test, and what I'd change.
+      </Body>
+    </div>
+    <ol class="border-t border-primary/40">
+      {roles.map((role) => (
+        <li class="border-b border-primary/40">
+          {role.caseStudy ? (
+            <Card variant="minimal" href={role.caseStudy} class="group my-3 p-4 md:p-6 border-0 grid gap-5 md:grid-cols-[minmax(0,1fr)_14rem]">
+              <div class="flex flex-col gap-2">
+                <p class="flex flex-wrap items-baseline gap-x-3">
+                  <span class="text-xl md:text-2xl text-text" style={display}>{role.company}</span>
+                  <span class="text-sm text-text-lighter">{role.title} &middot; {role.dates}</span>
+                </p>
+                <Heading level={3} as="h3" class="group-hover:text-secondary-dark transition-colors"><span>Real-Time Data Collection &rarr;</span></Heading>
+                <Body size="sm" as="p" class="text-pretty">
+                  How do you let thousands of collectors capture a live match concurrently without choosing between speed and correctness? We built it from week-one sketches with Ali to the collection infrastructure Hudl bought in 2024.
+                </Body>
+              </div>
+              <img src="/images/statsbomb/collectors-at-work.webp" alt="Collectors processing live matches with dual monitors in Cairo collection center" loading="lazy" class="w-full aspect-video md:aspect-[4/3] object-cover object-bottom rounded-md" />
+            </Card>
+          ) : (
+            <p class="flex flex-wrap items-baseline gap-x-3 px-4 md:px-6 py-5">
+              <span class="text-xl md:text-2xl text-text" style={display}>{role.company}</span>
+              <span class="text-sm text-text-lighter">{role.title} &middot; {role.dates}</span>
+            </p>
+          )}
+        </li>
+      ))}
+    </ol>
+  </Container>
+
+  <Container width="default" spacing="none" class="py-16 md:py-24">
+    <div class="border-t-2 border-primary pt-12 max-w-180">
+      <Display level={1} as="h2" class="mb-6 leading-tight">What does failure look like in your systems?</Display>
+      <Body size="lg" as="p" class="mb-8 text-pretty">
         If you're wrestling with reliability, resilience, or the architecture underneath both, I'd like to hear the shape of it. No pitch&mdash;just the question first.
       </Body>
-      <Button variant="primary" size="md" href="/contact" trackLocation="footer-cta">
-        Start a Conversation
-      </Button>
+      <Button variant="primary" size="md" href="/contact" trackLocation="footer-cta">Start a Conversation</Button>
     </div>
   </Container>
 </Layout>

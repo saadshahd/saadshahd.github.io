@@ -7,18 +7,11 @@ import Body from '@/components/typography/Body.astro';
 import Card from '@/components/Card.astro';
 import Link from '@/components/Link.astro';
 import PostMeta from '@/components/PostMeta.astro';
-import { excerpt, wholeSentences, publishedPosts } from '@/utils/blog';
+import { lead, publishedPosts } from '@/utils/blog';
 
 const posts = await publishedPosts();
 
-const entries = posts.map((post) => {
-  const body = post.body ?? '';
-  return {
-    post,
-    href: `/blog/${post.id}`,
-    lead: post.data.description ?? wholeSentences(excerpt(body)),
-  };
-});
+const entries = posts.map((post) => ({ post, href: `/blog/${post.id}`, lead: lead(post) }));
 ---
 
 <Layout {...pages.blog}>

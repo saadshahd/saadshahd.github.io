@@ -106,6 +106,11 @@ export async function publishedPosts(): Promise<CollectionEntry<"blog">[]> {
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
+// The line a list shows under a post's title: its description, or its first whole sentences.
+export function lead(post: CollectionEntry<"blog">): string {
+  return post.data.description ?? wholeSentences(excerpt(post.body ?? ""));
+}
+
 // Link previews need a line even when a post shows none under its title.
 export function summary(post: CollectionEntry<"blog">): string {
   return post.data.description ?? excerpt(post.body ?? "", 100, 160);
