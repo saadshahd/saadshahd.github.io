@@ -2,11 +2,11 @@
 <g font-family="system-ui, sans-serif" font-size="38" font-weight="600" fill="#0F172A" stroke="#0F172A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
 <rect x="4" y="10" width="320" height="76" rx="20" fill="#FFFFFF"/><text x="164" y="61" stroke="none" text-anchor="middle">A people</text>
 <rect x="420" y="10" width="320" height="76" rx="20" fill="#FFFFFF"/><text x="580" y="61" stroke="none" text-anchor="middle">Its government</text>
-<path d="M334 32 Q372 -8 410 32 M394 16 L410 32 L390 40" fill="none"/><path d="M410 64 Q372 104 334 64 M350 80 L334 64 L354 56" fill="none"/>
+<path d="M334 32 Q372 -8 410 32 M406 14 L410 32 L393 28" fill="none"/><path d="M410 64 Q372 104 334 64 M338 82 L334 64 L351 68" fill="none"/>
 <rect x="4" y="140" width="320" height="76" rx="20" fill="#FFFFFF"/><text x="164" y="191" stroke="none" text-anchor="middle">We</text>
 <rect x="420" y="140" width="320" height="76" rx="20" fill="#FFFFFF"/><text x="580" y="191" stroke="none" text-anchor="middle">Our food</text>
-<path d="M334 162 Q372 122 410 162 M394 146 L410 162 L390 170" fill="none"/><path d="M410 194 Q372 234 334 194 M350 210 L334 194 L354 186" fill="none"/>
+<path d="M334 162 Q372 122 410 162 M406 144 L410 162 L393 158" fill="none"/><path d="M410 194 Q372 234 334 194 M338 212 L334 194 L351 198" fill="none"/>
 <rect x="4" y="270" width="320" height="76" rx="20" fill="#F4C430"/><text x="164" y="321" stroke="none" text-anchor="middle">I</text>
 <rect x="420" y="270" width="320" height="76" rx="20" fill="#F4C430"/><text x="580" y="321" stroke="none" text-anchor="middle">My agent</text>
-<path d="M334 292 Q372 252 410 292 M394 276 L410 292 L390 300" fill="none"/><path d="M410 324 Q372 364 334 324 M350 340 L334 324 L354 316" fill="none"/>
+<path d="M334 292 Q372 252 410 292 M406 274 L410 292 L393 288" fill="none"/><path d="M410 324 Q372 364 334 324 M338 342 L334 324 L351 328" fill="none"/>
 </g></svg>
