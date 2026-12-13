@@ -36,7 +36,7 @@ export const pages = {
     path: "/resume",
     title: "Resume - Saad Shahd",
     description:
-      "Building realtime distributed systems that scale through architectural separation. DSLs let domain experts express rules without code.",
+      "At Wise, Statsbomb, Eventtus and Instabug, I've built realtime distributed systems that scale by keeping rules apart from execution.",
   },
   blog: {
     path: "/blog",

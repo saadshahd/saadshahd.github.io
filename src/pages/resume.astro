@@ -1,177 +1,248 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from '@/layouts/Layout.astro';
 import { pages } from '@/data/pages';
-import Container from '../components/Container.astro';
-import Button from '../components/Button.astro';
-import Display from '../components/typography/Display.astro';
-import Heading from '../components/typography/Heading.astro';
-import Body from '../components/typography/Body.astro';
-import Link from '../components/Link.astro';
-import ExperienceEntry from '../components/ExperienceEntry.astro';
-import '../styles/print-resume.css';
+import Container from '@/components/Container.astro';
+import Button from '@/components/Button.astro';
+import Display from '@/components/typography/Display.astro';
+import Heading from '@/components/typography/Heading.astro';
+import Body from '@/components/typography/Body.astro';
+import Link from '@/components/Link.astro';
+import '@/styles/print-resume.css';
+
+const profile = {
+  name: "Saad Shahd",
+  headline: "Builder · customer- and product-driven solution engineer",
+  location: "London, United Kingdom",
+  email: "dev.saad.shahd@gmail.com",
+  github: "github.com/saadshahd",
+  linkedin: "linkedin.com/in/saadshahd",
+};
+
+const summary = [
+  pages.resume.description,
+  "DSLs let domain experts write rules without code. State machines catch illegal states early. Event sourcing makes every failure replayable.",
+  "The result: platforms that handle millions of events without trading velocity for correctness.",
+];
+
+const expertise = [
+  {
+    area: "Distributed systems",
+    line: "Millions of events, correctness guarantees, simple to operate.",
+  },
+  {
+    area: "Stream processing (Kafka)",
+    line: "Immutable event streams, exactly-once semantics, graceful degradation.",
+  },
+  {
+    area: "Microservices (DDD, CQRS, gRPC)",
+    line: "Monoliths split into bounded contexts with explicit contracts.",
+  },
+  {
+    area: "Platform engineering",
+    line: "Observability, automated tests and progressive delivery, so teams deploy with confidence.",
+  },
+  {
+    area: "DSLs and state machines (ANTLR, XState)",
+    line: "Formal grammars and state machines that make illegal states unrepresentable.",
+  },
+];
+
+const roles = [
+  {
+    company: "Wise",
+    title: "Senior Software Engineer",
+    place: "London",
+    start: "03/2022",
+    end: "Present",
+    lead: "Infrastructure for the world's most international account, used by 16M+ customers to move money across borders.",
+    wins: [
+      {
+        head: "Raised conversion 19%",
+        rest: "with product teams, through fast pricing A/B tests that exposed friction our analytics missed.",
+      },
+      {
+        head: "Improved delivery velocity 4x",
+        rest: "with 8 teams, by splitting tangled services into bounded contexts that talk through immutable events. Each team now deploys on its own. Tradeoff: schema changes got harder; cross-team coordination went away.",
+      },
+      {
+        head: "Raising user satisfaction 26%",
+        rest: "by leading, with design and engineering, the merge of six inconsistent UIs into one design system with shared state.",
+      },
+    ],
+  },
+  {
+    company: "Statsbomb",
+    title: "Founding Engineer",
+    place: "Bath, UK",
+    start: "03/2018",
+    end: "03/2022",
+    lead: "Built the core data collection system, from scratch, for a football analytics platform serving Premier League clubs, international federations and media companies.",
+    wins: [
+      {
+        head: "Cut match collection from 16 sequential hours to 4 concurrent hours,",
+        rest: "at ~20s latency, with a collaborative app (Electron, XState, Apollo GraphQL). State machines made illegal states impossible; 30+ context-aware shortcuts built collectors' muscle memory.",
+      },
+      {
+        head: "Scaled from 100 to 5,000+ collectors",
+        rest: "without growing engineering at the same rate. With domain experts, we designed an ANTLR DSL that lets product managers define sports rules as configuration. It moved from soccer to American football with zero code changes.",
+      },
+      {
+        head: "Prevented 99% of errors by structure, not runtime checks,",
+        rest: "with a 5-person team, through a claims-based metadata graph with typed schemas. Conflicts resolved once cascade to every dependent system.",
+      },
+      {
+        head: "Gave clubs an immutable audit trail",
+        rest: "for million-pound decisions, with Kafka event sourcing: replay for debugging, consistency without distributed transactions, linear throughput scaling.",
+      },
+      {
+        head: "Grew a 2-person partnership into subsystem ownership",
+        rest: "across the Cairo engineering team, who took DSLs, state machines and event sourcing into places we hadn't explored. Lesson: build the team first. Waiting until year 3 meant racing geopolitical constraints to ship the customer-facing DSL.",
+      },
+    ],
+  },
+  {
+    company: "Eventtus",
+    title: "Frontend Technical Lead",
+    place: "Cairo",
+    start: "03/2017",
+    end: "03/2018",
+    lead: "Engagement platform for events, the leading event app provider across the Middle East and North Africa.",
+    wins: [
+      {
+        head: "Modernized the frontend stack",
+        rest: "and built event-manager dashboards; our architecture choices let teams ship faster and maintain code more easily.",
+      },
+    ],
+  },
+  {
+    company: "Instabug",
+    title: "Senior Frontend Engineer",
+    place: "Cairo",
+    start: "11/2015",
+    end: "08/2016",
+    lead: "Core team member building crash reporting, user feedback and performance monitoring tools that help mobile developers ship better apps.",
+    wins: [],
+  },
+];
+
+const skills = [
+  {
+    group: "Architecture & Systems",
+    expert: [
+      "Distributed Systems",
+      "Event-Driven Architecture",
+      "Microservices",
+      "DDD",
+      "CQRS",
+      "DSL Design",
+      "State Machine Modeling",
+    ],
+    proficient: [
+      "System Design",
+      "Platform Engineering",
+      "Realtime Processing",
+      "Stream Processing",
+    ],
+  },
+  {
+    group: "Backend & Data",
+    expert: [
+      "Node.js",
+      "Kafka",
+      "Redis",
+      "SQL",
+      "REST",
+      "GraphQL",
+      "gRPC",
+      "ANTLR",
+    ],
+    proficient: [
+      "Python",
+      "Rust",
+      "Clojure",
+      "Scala",
+      "RocksDB",
+      "MongoDB",
+      "Neo4j",
+      "Druid",
+    ],
+  },
+  {
+    group: "DevOps & Infrastructure",
+    expert: ["Kubernetes", "Docker", "AWS", "Prometheus", "Grafana"],
+    proficient: ["Helm", "JenkinsX", "GCP", "Nginx", "HAProxy"],
+  },
+  {
+    group: "Frontend",
+    expert: ["TypeScript", "React", "XState", "HTML/CSS", "Electron"],
+    proficient: ["Vue", "Angular", "Redux", "RxJS", "D3"],
+  },
+];
 ---
-
 <Layout {...pages.resume}>
-  <Container width="narrow">
-    <!-- Header -->
-    <div class="mb-16">
-      <div class="flex justify-between items-start mb-4">
+  <Container width="default">
+   <div class="blog-column">
+    <header class="mb-12">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-4">
         <div>
-          <Display level={1} as="h1" class="mb-1">Saad Shahd</Display>
-          <Body size="base" as="p" class="text-text-lighter">Software Engineer</Body>
+          <Display level={1} as="h1" class="mb-1">{profile.name}</Display>
+          <Body size="base" as="p">{profile.headline}</Body>
         </div>
-        <Button
-          href="/resume.pdf"
-          variant="secondary"
-          size="md"
-          class="print:hidden"
-        >
-          <span class="inline md:hidden">Download PDF</span>
-          <span class="hidden md:inline">Download Resume</span>
-        </Button>
+        <Button href="/resume.pdf" variant="secondary" size="md" class="print:hidden">Download PDF</Button>
       </div>
-
-      <Body size="sm" as="div" class="flex flex-wrap gap-4 text-text-lighter">
-        <Link href="mailto:dev.saad.shahd@gmail.com" variant="inline">dev.saad.shahd@gmail.com</Link>
-        <Link href="https://github.com/saadshahd" variant="external" external>github.com/saadshahd</Link>
-        <Link href="https://linkedin.com/in/saadshahd" variant="external" external>linkedin.com/in/saadshahd</Link>
-        <span>London, United Kingdom</span>
+      <Body size="sm" as="p" class="flex flex-wrap gap-x-5 gap-y-1">
+        <Link href={`mailto:${profile.email}`} variant="inline">{profile.email}</Link>
+        <Link href={`https://${profile.github}`} variant="external" external>{profile.github}</Link>
+        <Link href={`https://${profile.linkedin}`} variant="external" external>{profile.linkedin}</Link>
+        <span>{profile.location}</span>
       </Body>
-    </div>
-
-    <!-- Summary -->
-    <section class="mb-16">
-      <Body size="base" as="p" class="text-lg leading-relaxed">
-        {pages.resume.description} State machines and event sourcing make failure recoverable—illegal states caught early, history replayable when things go wrong. 12+ years architecting platforms that handle millions of events while maintaining both velocity and correctness guarantees.
-      </Body>
+    </header>
+    <section class="mb-12">
+      <Body size="lg" as="p" class="text-text-light">{summary.join(' ')}</Body>
     </section>
-
-    <!-- Key Expertise -->
-    <section class="mb-16">
-      <Heading level={1} as="h2" class="mb-8 text-text"><span>Key Expertise</span></Heading>
-      <div class="space-y-6">
-        <div>
-          <Heading level={3} as="h3" class="mb-2"><span>Distributed Systems & High-Scalability Infrastructure Design</span></Heading>
-          <Body size="sm" as="p">Architecting systems that handle millions of events while maintaining correctness guarantees and operational simplicity.</Body>
-        </div>
-        <div>
-          <Heading level={3} as="h3" class="mb-2"><span>Real Time Data Stream Processing (Kafka)</span></Heading>
-          <Body size="sm" as="p">Building event-driven architectures with immutable streams, exactly-once semantics, and graceful degradation.</Body>
-        </div>
-        <div>
-          <Heading level={3} as="h3" class="mb-2"><span>Microservice Architecture (DDD, CQRS, gRPC)</span></Heading>
-          <Body size="sm" as="p">Decomposing monoliths into bounded contexts with clear interfaces, reducing coupling while maintaining consistency.</Body>
-        </div>
-        <div>
-          <Heading level={3} as="h3" class="mb-2"><span>Platform Engineering & Infrastructure Evolution</span></Heading>
-          <Body size="sm" as="p">Designing infrastructure that lets teams deploy confidently—through observability, automated testing, and progressive delivery.</Body>
-        </div>
-        <div>
-          <Heading level={3} as="h3" class="mb-2"><span>Domain-Specific Language Design & State Machine Modeling</span></Heading>
-          <Body size="sm" as="p">Designing DSLs that let domain experts express complex rules without code—using formal grammars (ANTLR), state machines (XState), and topological compilation. Making illegal states unrepresentable through type systems and finite state machines.</Body>
-        </div>
-      </div>
+    <section class="mb-12">
+      <h2 class="text-xs font-semibold uppercase tracking-wider text-secondary-dark mb-4">Experience</h2>
+      <ol class="border-t border-primary/40">
+        {roles.map((r) => (
+          <li class="grid md:grid-cols-[9rem_1fr] gap-x-8 gap-y-1 py-7 border-b border-primary/40">
+            <p class="flex md:flex-col gap-x-2 text-xs text-text-lighter pt-2 font-mono"><span>{r.start} – {r.end}</span><span>{r.place}</span></p>
+            <div>
+              <Heading level={3} as="h3"><span>{r.company}</span></Heading>
+              <Body size="sm" as="p" class="font-semibold text-text-light mb-2">{r.title}</Body>
+              <Body size="base" as="p">{r.lead}</Body>
+              {r.wins.length > 0 && (
+              <ul class="mt-3 space-y-2 list-disc pl-5 marker:text-primary-dark">
+                {r.wins.map((w) => <Body size="base" as="li"><strong class="text-text font-semibold">{w.head}</strong> {w.rest}</Body>)}
+              </ul>
+            )}
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
-
-    <!-- Experience -->
-    <section class="mb-16">
-      <Heading level={1} as="h2" class="mb-8 text-text"><span>Experience</span></Heading>
-
-      <div class="space-y-10">
-        <!-- Wise -->
-        <ExperienceEntry
-          title="Senior Software Engineer"
-          company="Wise"
-          location="London"
-          dates="03/2022 - Present"
-        >
-          <Body size="sm" as="p" class="mb-4">Building infrastructure for the world's most international account—helping 16M+ customers move money across borders.</Body>
-          <Body size="base" as="ul" class="space-y-3">
-            <li><strong>Led hypothesis-driven experimentation that increased conversion 19%.</strong> Partnered with product teams to isolate pricing friction points through rapid A/B testing. Short iterations revealed psychological barriers traditional analytics missed—validating hunches with data, not opinions.</li>
-            <li><strong>Partnered with 8 teams to decompose tangled service dependencies, improving velocity 4x through bounded contexts with explicit contracts (DDD principles).</strong> Previous architecture forced coordination across teams for every change. Refactored to message-driven boundaries where services communicate through immutable events. Each team could deploy independently. Tradeoff: Added complexity in event schema evolution, but eliminated coordination tax and reduced deployment risk.</li>
-            <li><strong>Leading consolidation of fragmented product components, increasing user satisfaction 26%.</strong> Working with design and engineering teams to migrate six inconsistent UIs into a unified design system backed by shared state management. Users no longer learned different interactions for similar actions—cognitive load dropped, satisfaction rose.</li>
-          </Body>
-        </ExperienceEntry>
-
-        <!-- Statsbomb -->
-        <ExperienceEntry
-          title="Founding Engineer"
-          company="Statsbomb"
-          location="Bath, UK"
-          dates="03/2018 - 03/2022"
-        >
-          <Body size="sm" as="p" class="mb-4">Built core data collection system from scratch for football analytics platform—serving Premier League clubs, international federations, and media companies.</Body>
-          <Body size="base" as="ul" class="space-y-3">
-            <li><strong>Partnered with domain experts to design domain-specific language (ANTLR grammar) enabling product managers to define sports rules as configuration.</strong> Topological dependency resolution compiled declarative sequences ("pass then reception") into validation logic. Expanded from soccer to American football with zero code changes. Pattern: Separation of rules from execution unlocked non-linear scaling (100 → 5000+ collectors without proportional engineering).</li>
-            <li><strong>Led development of collaborative collection system (Electron + XState + Apollo GraphQL) replacing 16-hour sequential workflows with 4-hour concurrent collection.</strong> XState state machines prevented illegal states by design—collectors couldn't submit without required fields, couldn't enter freeze frames without active events. 30+ contextual keyboard shortcuts (Mousetrap with module scoping) built muscle memory—same key, different action per context.</li>
-            <li><strong>Partnered with 5-person team to architect claims-based metadata graph for automatic entity resolution across crowd-sourced data.</strong> Team resolved conflicts once—golden entities cascaded to dependent systems automatically. 99% error prevention through structural correctness (typed schemas, compile-time guarantees) vs runtime validation.</li>
-            <li><strong>Led event sourcing architecture with Kafka providing immutable audit trails—critical when clubs make million-pound decisions.</strong> Architecture enabled replay for debugging, consistency without distributed transactions, and linear throughput scaling. Reduced match collection from 16 sequential hours to 4 concurrent hours with near real-time (~20s latency).</li>
-            <li><strong>Scaled from 2-person partnership to distributed subsystem ownership across Cairo engineering team.</strong> Engineers took foundational concepts (DSLs, state machines, event sourcing) and evolved them to contexts we hadn't explored—claims-based metadata resolution, concurrent collection workflows, desktop app state management. Pattern: Use production libraries (Apollo, Kafka, ANTLR) for infrastructure; focus engineering on domain problems. Lesson learned: Team building is the multiplier for ambitious architecture. Waiting until year 3 meant racing geo-political constraints before shipping customer-facing DSL.</li>
-          </Body>
-        </ExperienceEntry>
-
-        <!-- Eventtus -->
-        <ExperienceEntry
-          title="Frontend Technical Lead"
-          company="Eventtus"
-          location="Cairo, Egypt"
-          dates="03/2017 - 03/2018"
-        >
-          <Body size="sm" as="p" class="mb-4">Built engagement platform for events—the leading event app provider across Middle East and North Africa.</Body>
-          <Body size="base" as="ul" class="space-y-3">
-            <li><strong>Modernized frontend stack and built event manager dashboards.</strong> Led frontend architecture decisions that enabled teams to ship features faster with better maintainability.</li>
-          </Body>
-        </ExperienceEntry>
-
-        <!-- Instabug -->
-        <ExperienceEntry
-          title="Senior Frontend Engineer"
-          company="Instabug"
-          location="Cairo, Egypt"
-          dates="11/2015 - 08/2016"
-        >
-          <Body size="sm" as="p" class="mb-4">Core team member building tools for mobile developers to ship better apps—crash reporting, user feedback, and performance monitoring.</Body>
-        </ExperienceEntry>
-      </div>
+    <section class="mb-12">
+      <h2 class="text-xs font-semibold uppercase tracking-wider text-secondary-dark mb-4">Expertise</h2>
+      <dl class="border-t border-primary/40">
+        {expertise.map((e) => (
+          <div class="grid sm:grid-cols-[16rem_1fr] gap-x-6 gap-y-1 py-3 border-b border-primary/40">
+            <dt><Body size="sm" as="span" class="font-semibold text-text">{e.area}</Body></dt>
+            <dd><Body size="sm" as="p">{e.line}</Body></dd>
+          </div>
+        ))}
+      </dl>
     </section>
-
-    <!-- Skills -->
-    <section class="mb-16">
-      <Heading level={1} as="h2" class="mb-8 text-text"><span>Skills</span></Heading>
-
-      <div class="space-y-5">
-        <div>
-          <Heading level={3} as="h3" class="mb-2"><span>Architecture & Systems</span></Heading>
-          <div class="space-y-1">
-            <Body size="sm" as="p"><strong>Expert:</strong> Distributed Systems, Event-Driven Architecture, Microservices, DDD, CQRS, DSL Design, State Machine Modeling</Body>
-            <Body size="sm" as="p"><strong>Proficient:</strong> System Design, Platform Engineering, Real Time Processing, Stream Processing</Body>
+    <section>
+      <h2 class="text-xs font-semibold uppercase tracking-wider text-secondary-dark mb-4">Skills</h2>
+      <dl class="border-t border-primary/40">
+        {skills.map((s) => (
+          <div class="grid sm:grid-cols-[12rem_1fr] gap-x-6 gap-y-1 py-3 border-b border-primary/40">
+            <dt><Body size="sm" as="span" class="font-semibold text-text">{s.group}</Body></dt>
+            <dd><Body size="sm" as="p"><span class="text-text">{s.expert.join(', ')}</span><span class="text-text-lighter"> · {s.proficient.join(', ')}</span></Body></dd>
           </div>
-        </div>
-
-        <div>
-          <Heading level={3} as="h3" class="mb-2"><span>Backend & Data</span></Heading>
-          <div class="space-y-1">
-            <Body size="sm" as="p"><strong>Expert:</strong> Node.js, Kafka, Redis, SQL, REST, GraphQL, gRPC, ANTLR</Body>
-            <Body size="sm" as="p"><strong>Proficient:</strong> Python, Rust, Clojure, Scala, RocksDB, MongoDB, Neo4j, Druid</Body>
-          </div>
-        </div>
-
-        <div>
-          <Heading level={3} as="h3" class="mb-2"><span>DevOps & Infrastructure</span></Heading>
-          <div class="space-y-1">
-            <Body size="sm" as="p"><strong>Expert:</strong> Kubernetes, Docker, AWS, Prometheus, Grafana</Body>
-            <Body size="sm" as="p"><strong>Proficient:</strong> Helm, JenkinsX, GCP, Nginx, HAProxy</Body>
-          </div>
-        </div>
-
-        <div>
-          <Heading level={3} as="h3" class="mb-2"><span>Frontend</span></Heading>
-          <div class="space-y-1">
-            <Body size="sm" as="p"><strong>Expert:</strong> TypeScript, React, XState, HTML/CSS, Electron</Body>
-            <Body size="sm" as="p"><strong>Proficient:</strong> Vue, Angular, Redux, RxJS, D3</Body>
-          </div>
-        </div>
-      </div>
+        ))}
+      </dl>
+      <Body size="sm" as="p" class="mt-2 text-xs">Expert first, then proficient.</Body>
     </section>
+   </div>
   </Container>
 </Layout>
