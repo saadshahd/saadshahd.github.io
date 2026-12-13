@@ -1,6 +1,6 @@
-// Who the site is by, as the resume and contact pages show it.
+// Who the site is by. jobTitle is Saad's own wording, not the resume's.
 export const person = {
   name: "Saad Shahd",
-  jobTitle: "Software Engineer",
+  jobTitle: "Builder · customer- and product-driven solution engineer",
   sameAs: ["https://github.com/saadshahd", "https://linkedin.com/in/saadshahd"],
 };

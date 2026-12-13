@@ -12,7 +12,7 @@ export interface Page {
 export const pages = {
   home: {
     path: "/",
-    title: "Saad Shahd - Software Engineer",
+    title: "Saad Shahd · Builder",
     description:
       "For years I chased systems that couldn't break. They broke anyway, at 2am, under load. Now I ask: when this fails, how fast can we see it, name it, and bring it back?",
   },
