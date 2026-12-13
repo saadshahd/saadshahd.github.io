@@ -36,10 +36,7 @@ const display = 'font-family: var(--font-family-display);';
         {pages.home.description}
       </Body>
       <div class="hero-ctas flex flex-wrap gap-4 opacity-0">
-        <Button variant="primary" size="md" href="/portfolio" trackLocation="hero">
-          <span class="inline sm:hidden">View Work</span>
-          <span class="hidden sm:inline">Explore My Work</span>
-        </Button>
+        <Button variant="primary" size="md" href="/blog" trackLocation="hero">Read the Blog</Button>
         <Button variant="secondary" size="md" href="/contact" trackLocation="hero">
           <span class="inline sm:hidden">Let's Talk</span>
           <span class="hidden sm:inline">Start a Conversation</span>
@@ -98,6 +95,7 @@ const display = 'font-family: var(--font-family-display);';
       <Body size="base" as="p" class="text-pretty">
         One system, told honestly&mdash;origins, the bottleneck, the 2am test, and what I'd change.
       </Body>
+      <Link href="/portfolio" variant="inline" class="text-sm self-start">Explore My Work &rarr;</Link>
     </div>
     <ol class="border-t border-primary/40">
       {roles.map((role) => (
