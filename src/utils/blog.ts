@@ -1,17 +1,3 @@
-type BadgeVariant = "skill" | "category" | "status";
-
-interface TagConfig {
-  label: string;
-  variant: BadgeVariant;
-}
-
-const TAG_CONFIG: Record<string, TagConfig> = {
-  ai: { label: "Coding Agents", variant: "skill" },
-  engineering: { label: "Engineering Culture", variant: "category" },
-};
-
-const DEFAULT_CONFIG: TagConfig = { label: "", variant: "category" };
-
 // A deck post's body only imports its slides; the words a reader reads live in those files.
 const slideSources = import.meta.glob<string>("/src/slides/**/*.mdx", {
   query: "?raw",
@@ -19,15 +5,19 @@ const slideSources = import.meta.glob<string>("/src/slides/**/*.mdx", {
   eager: true,
 });
 
-function readableSource(body: string): string {
-  const slidePaths = [
+function slidePaths(body: string): string[] {
+  return [
     ...body.matchAll(
       /^import\s+\w+\s+from\s+["']@\/(slides\/[^"']+\.mdx)["'];?$/gm,
     ),
   ].map(([, path]) => `/src/${path}`);
-  if (slidePaths.length === 0) return body;
+}
 
-  return slidePaths
+function readableSource(body: string): string {
+  const paths = slidePaths(body);
+  if (paths.length === 0) return body;
+
+  return paths
     .map((path) => {
       const source = slideSources[path];
       if (source === undefined) throw new Error(`Slide not found: ${path}`);
@@ -89,10 +79,19 @@ export function excerpt(
   return result;
 }
 
-export function mapTagToBadge(tag: string): TagConfig {
-  const config = TAG_CONFIG[tag] ?? DEFAULT_CONFIG;
-  return {
-    label: config.label || tag,
-    variant: config.variant,
-  };
+// Each imported slide file is one slide of the deck.
+export function slideCount(body: string): number {
+  return slidePaths(body).length;
+}
+
+// The longest run of whole sentences from the start of text within max
+// characters; the first sentence always, even when it runs past max.
+export function wholeSentences(text: string, max = 170): string {
+  const sentences = text.match(/[^.?!…]+[.?!]+["')]?/g) ?? [text];
+  return sentences
+    .reduce(
+      (kept, s) => (kept && (kept + s).length > max ? kept : kept + s),
+      "",
+    )
+    .trim();
 }

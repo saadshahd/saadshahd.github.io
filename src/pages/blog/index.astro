@@ -5,13 +5,23 @@ import Container from '@/components/Container.astro';
 import Heading from '@/components/typography/Heading.astro';
 import Body from '@/components/typography/Body.astro';
 import Card from '@/components/Card.astro';
-import BadgeList from '@/components/BadgeList.astro';
 import Link from '@/components/Link.astro';
-import { formatDate, mapTagToBadge, readingTime, excerpt } from '@/utils/blog';
+import { formatDate, readingTime, excerpt, slideCount, wholeSentences } from '@/utils/blog';
 
 const posts = (await getCollection('blog'))
   .filter((post) => (import.meta.env.PROD ? !post.data.draft : true))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const entries = posts.map((post) => {
+  const body = post.body ?? '';
+  return {
+    post,
+    href: `/blog/${post.id}`,
+    date: formatDate(post.data.date),
+    kind: post.data.format === 'deck' ? `${slideCount(body)} slides` : `${readingTime(body)} read`,
+    lead: post.data.description ?? wholeSentences(excerpt(body)),
+  };
+});
 ---
 
 <Layout title="Blog - Saad Shahd">
@@ -21,35 +31,43 @@ const posts = (await getCollection('blog'))
     <Body size="base" as="p" class="text-text-lighter mb-12">
       On systems, engineering, and the questions worth sitting with
     </Body>
-
-    <div class="grid gap-6">
-      {posts.map((post) => {
-        const formattedDate = formatDate(post.data.date);
-
-        const readTime = readingTime(post.body ?? '');
-        const tagBadges = post.data.tags.map(mapTagToBadge);
-
-        return (
-          <Card variant="blog" href={`/blog/${post.id}`}>
-            <Heading level={2} as="h2">
-              <span>{post.data.title}</span>
-            </Heading>
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-text-lighter my-4">
-              {tagBadges.length > 0 && (
-                  <BadgeList size="xs" badges={tagBadges} />
-              )}
-              <time datetime={post.data.date.toISOString()}>{formattedDate}</time>
-              <span aria-hidden="true">&middot;</span>
-              <span>~{readTime} read</span>
+    {entries.slice(0, 1).map((e) => (
+      <Card variant="case-study" href={e.href} class="mb-14">
+        {e.post.data.cover && (
+          <img src={e.post.data.cover} alt={e.post.data.coverAlt ?? ''} class="w-full aspect-[2/1] object-cover" />
+        )}
+        <div class="p-6 md:p-8 flex flex-col gap-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-secondary-dark">Latest</p>
+          <Heading level={2} as="h2"><span>{e.post.data.title}</span></Heading>
+          <p class="flex flex-wrap items-center gap-x-2 text-xs text-text-lighter">
+                <time datetime={e.post.data.date.toISOString()}>{e.date}</time>
+                <span aria-hidden="true">&middot;</span>
+                <span class:list={[e.post.data.format === 'deck' && 'font-semibold uppercase tracking-wider text-secondary-dark']}>{e.kind}</span>
+              </p>
+          <Body size="base" as="p" class="text-text-lighter">{e.lead}</Body>
+        </div>
+      </Card>
+    ))}
+    <ol class="border-t border-primary/40">
+      {entries.slice(1).map((e) => (
+        <li class="border-b border-primary/40">
+          <Card variant="minimal" href={e.href} class="grid grid-cols-[1fr_6rem] sm:grid-cols-[1fr_10rem] gap-5 items-start bg-transparent border-0 shadow-none hover:shadow-none rounded-none px-0 py-7 hover:bg-surface/60">
+            <div class="flex flex-col gap-2">
+              <p class="flex flex-wrap items-center gap-x-2 text-xs text-text-lighter">
+                <time datetime={e.post.data.date.toISOString()}>{e.date}</time>
+                <span aria-hidden="true">&middot;</span>
+                <span class:list={[e.post.data.format === 'deck' && 'font-semibold uppercase tracking-wider text-secondary-dark']}>{e.kind}</span>
+              </p>
+              <Heading level={3} as="h2"><span>{e.post.data.title}</span></Heading>
+              <Body size="sm" as="p" class="text-text-lighter">{e.lead}</Body>
             </div>
-            
-            {post.data.description && <Body size="base" as="p">{post.data.description}</Body>}
-            <Body size="base" as="p" class="text-text-lighter mt-2 line-clamp-2">{excerpt(post.body ?? '')}</Body>
+            {e.post.data.cover && (
+              <img src={e.post.data.cover} alt="" loading="lazy" class="w-full aspect-square sm:aspect-video object-cover rounded-md" />
+            )}
           </Card>
-        );
-      })}
-    </div>
-
+        </li>
+      ))}
+    </ol>
     <Body size="base" as="p" class="text-text-lighter mt-12">
       Want to discuss systems architecture, functional programming patterns, or designing for recovery when systems fail? <Link href="/contact" variant="inline">Start a conversation &rarr;</Link>
     </Body>
