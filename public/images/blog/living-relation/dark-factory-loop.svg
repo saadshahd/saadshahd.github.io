@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" role="img" aria-label="Two factories. In the dark factory, no human experiences the outcome. In the one the human keeps, the human experiences the outcome and changes the factory based on it, in a loop.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" role="img" aria-label="Two factories. In the dark factory, no human experiences the outcome. In the one I keep, a human experiences the outcome and changes the factory based on it, in a loop.">
 <g font-family="system-ui, sans-serif" font-size="36" font-weight="600" fill="#0F172A" stroke="#0F172A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
 <text x="40" y="60" stroke="none" font-weight="700">Dark factory</text>
-<text x="480" y="60" stroke="none" font-weight="700">What the human keeps</text>
+<text x="480" y="60" stroke="none" font-weight="700">What I keep</text>
 <rect x="40" y="100" width="170" height="70" rx="16" fill="#FFFFFF"/>
 <text x="125" y="146" stroke="none" text-anchor="middle" font-size="30">Factory</text>
 <rect x="270" y="100" width="150" height="70" rx="16" fill="#FFFFFF"/>
