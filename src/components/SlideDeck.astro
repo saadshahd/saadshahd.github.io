@@ -62,8 +62,10 @@ const skipTarget = (i: number) => items.slice(i + 1).find((s) => s.kind === 'bea
     });
 
   // The slide crossing the viewport's middle line is the one in view.
+  // Runs now and after each client-router swap; page-load may fire before
+  // this module loads, so it cannot be the only trigger.
   let observer: IntersectionObserver | undefined;
-  document.addEventListener('astro:page-load', () => {
+  const watch = () => {
     observer?.disconnect();
     const slides = deckSlides();
     if (!slides.length) return;
@@ -76,7 +78,9 @@ const skipTarget = (i: number) => items.slice(i + 1).find((s) => s.kind === 'bea
       { rootMargin: '-50% 0px -50% 0px' }
     );
     slides.forEach((slide) => observer!.observe(slide));
-  });
+  };
+  watch();
+  document.addEventListener('astro:page-load', watch);
 
   // Where the reader stands: a slide index, -1 above the deck, length below it.
   const position = (slides: HTMLElement[]) => {
@@ -151,14 +155,10 @@ const skipTarget = (i: number) => items.slice(i + 1).find((s) => s.kind === 'bea
 
   /* One mark per slide: a ring ahead, a dot passed, a bar for the slide in
      view. Shape carries the state, so colour only adds the slide kind. */
+  /* Link's rail variant sets the flex row, 24px target and muted colour. */
   .step-rail__link {
     position: relative;
-    display: flex;
-    align-items: center;
     justify-content: center;
-    min-height: 24px;
-    min-width: 24px;
-    color: var(--color-text-lighter);
   }
   .step-rail__link:has([data-kind='background']) {
     color: var(--color-highlight-gold);

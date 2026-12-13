@@ -353,7 +353,8 @@ section pre {
   font-style: italic;
 }
 
-.blog-prose a {
+.blog-prose a,
+.slide-body a {
   color: var(--color-secondary-dark);  /* #0369A1 - deepened, contrast-safe link blue */
   border-bottom: 1px solid var(--color-secondary-dark);
   transition: color 0.2s, border-color 0.2s;
