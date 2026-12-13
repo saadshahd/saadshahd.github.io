@@ -10,7 +10,7 @@ import SectionDivider from '../components/SectionDivider.astro';
 import Display from '../components/typography/Display.astro';
 import Body from '../components/typography/Body.astro';
 import Heading from '../components/typography/Heading.astro';
-import { mapTagToBadge, readingTime } from '../utils/blog';
+import { readingTime } from '../utils/blog';
 
 const posts = (await getCollection('blog'))
   .filter((post) => (import.meta.env.PROD ? !post.data.draft : true))
@@ -91,20 +91,18 @@ const posts = (await getCollection('blog'))
           day: 'numeric',
         });
         const readTime = readingTime(post.body ?? '');
-        const tagBadges = post.data.tags.map(mapTagToBadge);
 
         return (
           <Card variant="blog" href={`/blog/${post.id}`}>
             <Heading level={3} as="h3">
               <span>{post.data.title}</span>
             </Heading>
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-text-lighter my-3">
-              {tagBadges.length > 0 && <BadgeList size="xs" badges={tagBadges} />}
+            <div class="flex flex-wrap items-center gap-x-2 text-sm text-text-lighter mt-2">
               <time datetime={post.data.date.toISOString()}>{formattedDate}</time>
               <span aria-hidden="true">&middot;</span>
               <span>~{readTime} read</span>
             </div>
-            {post.data.description && <Body size="base" as="p" class="text-pretty">{post.data.description}</Body>}
+            {post.data.description && <Body size="base" as="p" class="text-pretty mt-3">{post.data.description}</Body>}
           </Card>
         );
       })}
