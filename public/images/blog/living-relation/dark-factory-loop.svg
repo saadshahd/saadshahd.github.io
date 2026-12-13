@@ -15,7 +15,7 @@
 <circle cx="345" cy="300" r="50" fill="none" stroke="#94A3B8" stroke-dasharray="10 12"/>
 <text x="345" y="388" stroke="none" text-anchor="middle" font-size="26" fill="#475569" font-weight="500">no human</text>
 <circle cx="785" cy="300" r="50" fill="#F4C430"/>
-<text x="785" y="313" stroke="none" text-anchor="middle" font-size="40" font-weight="700">I</text>
+<text x="785" y="313" stroke="none" text-anchor="middle" font-size="24" font-weight="700">Human</text>
 <path d="M785 172 V244" fill="none"/><path d="M793 234 L785 248 L777 234" fill="none"/>
 <text x="770" y="218" stroke="none" text-anchor="end" font-size="26" fill="#475569" font-weight="500">experiences</text>
 <path d="M733 300 H565 V176" fill="none"/><path d="M557 188 L565 174 L573 188" fill="none"/>

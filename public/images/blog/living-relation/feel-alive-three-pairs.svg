@@ -6,7 +6,7 @@
 <rect x="4" y="140" width="320" height="76" rx="20" fill="#FFFFFF"/><text x="164" y="191" stroke="none" text-anchor="middle">We</text>
 <rect x="420" y="140" width="320" height="76" rx="20" fill="#FFFFFF"/><text x="580" y="191" stroke="none" text-anchor="middle">Our food</text>
 <path d="M334 162 Q372 122 410 162 M406 144 L410 162 L393 158" fill="none"/><path d="M410 194 Q372 234 334 194 M338 212 L334 194 L351 198" fill="none"/>
-<rect x="4" y="270" width="320" height="76" rx="20" fill="#F4C430"/><text x="164" y="321" stroke="none" text-anchor="middle">I</text>
-<rect x="420" y="270" width="320" height="76" rx="20" fill="#F4C430"/><text x="580" y="321" stroke="none" text-anchor="middle">My agent</text>
+<rect x="4" y="270" width="320" height="76" rx="20" fill="#F4C430"/><text x="164" y="321" stroke="none" text-anchor="middle" font-size="38">Human</text>
+<rect x="420" y="270" width="320" height="76" rx="20" fill="#F4C430"/><text x="580" y="321" stroke="none" text-anchor="middle">Agent</text>
 <path d="M334 292 Q372 252 410 292 M406 274 L410 292 L393 288" fill="none"/><path d="M410 324 Q372 364 334 324 M338 342 L334 324 L351 328" fill="none"/>
 </g></svg>

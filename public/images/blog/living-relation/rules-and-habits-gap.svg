@@ -6,7 +6,7 @@
 <rect x="420" y="58" width="260" height="140" rx="24" fill="#F4C430" stroke="#94A3B8" stroke-dasharray="12 12"/>
 <rect x="466" y="94" width="260" height="140" rx="24" fill="#FFFFFF"/>
 <text x="150" y="140" stroke="none" text-anchor="middle">The agent</text>
-<text x="596" y="176" stroke="none" text-anchor="middle">I</text>
+<text x="596" y="176" stroke="none" text-anchor="middle" font-size="30">Human</text>
 <text x="420" y="262" stroke="none" text-anchor="end">the gap</text>
 <path d="M432 252 L440 214" fill="none" stroke-width="3"/>
 </g></svg>

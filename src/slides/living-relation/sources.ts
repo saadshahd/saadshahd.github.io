@@ -21,16 +21,4 @@ export const sources: readonly Source[] = [
     site: "MindStudio",
     url: "https://www.mindstudio.ai/blog/ai-dark-factory-autonomous-coding",
   },
-  {
-    key: "chats",
-    title: "Human–AI Coevolution",
-    site: "CHATS-LAB, Northeastern University",
-    url: "https://human-ai-coevolution.github.io/",
-  },
-  {
-    key: "chatsblog",
-    title: "AI Is Evolving. Are You?",
-    site: "Human-AI Coevolution blog",
-    url: "https://human-ai-coevolution.github.io/blog/",
-  },
 ];
