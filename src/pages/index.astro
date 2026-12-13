@@ -19,29 +19,27 @@ const posts = (await getCollection('blog'))
 ---
 
 <Layout title="Saad Shahd - Software Engineer" disableAutoHideNav={true}>
-  <div class="relative overflow-hidden">
-    <Container width="default" spacing="hero" class="relative flex flex-col justify-center pb-72 xl:pb-16" style="z-index: 1;">
-      <HeroBackdrop />
-      <div class="relative w-full max-w-180">
-        <Display level={1} as="h1" class="hero-title mb-6 leading-tight opacity-0">
-          Systems will always fail. The work is making failure survivable.
-        </Display>
-        <Body size="lg" as="p" class="hero-value text-text-lighter mb-8 leading-relaxed opacity-0 max-w-150 text-pretty">
-          For fifteen years I chased systems that couldn't break. They broke anyway, at 2am, under load. Now I ask: when this fails, how fast can we see it, name it, and bring it back?
-        </Body>
-        <div class="hero-ctas flex flex-wrap gap-4 opacity-0">
-          <Button variant="primary" size="md" href="/portfolio" trackLocation="hero">
-            <span class="inline sm:hidden">View Work</span>
-            <span class="hidden sm:inline">Explore My Work</span>
-          </Button>
-          <Button variant="secondary" size="md" href="/contact" trackLocation="hero">
-            <span class="inline sm:hidden">Let's Talk</span>
-            <span class="hidden sm:inline">Start a Conversation</span>
-          </Button>
-        </div>
+  <Container width="default" spacing="hero" class="grid content-center items-center gap-12 pt-8 pb-16 md:pt-24 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_26rem]">
+    <div class="max-w-180">
+      <Display level={1} as="h1" class="hero-title mb-6 leading-tight opacity-0">
+        Systems will always fail. The work is making failure survivable.
+      </Display>
+      <Body size="lg" as="p" class="hero-value text-text-lighter mb-8 leading-relaxed opacity-0 max-w-150 text-pretty">
+        For fifteen years I chased systems that couldn't break. They broke anyway, at 2am, under load. Now I ask: when this fails, how fast can we see it, name it, and bring it back?
+      </Body>
+      <div class="hero-ctas flex flex-wrap gap-4 opacity-0">
+        <Button variant="primary" size="md" href="/portfolio" trackLocation="hero">
+          <span class="inline sm:hidden">View Work</span>
+          <span class="hidden sm:inline">Explore My Work</span>
+        </Button>
+        <Button variant="secondary" size="md" href="/contact" trackLocation="hero">
+          <span class="inline sm:hidden">Let's Talk</span>
+          <span class="hidden sm:inline">Start a Conversation</span>
+        </Button>
       </div>
-    </Container>
-  </div>
+    </div>
+    <HeroBackdrop />
+  </Container>
 
   <Container width="default" spacing="default" as="section" aria-labelledby="selected-work">
     <SectionDivider spacing="major" />

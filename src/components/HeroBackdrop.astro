@@ -1,7 +1,7 @@
 ---
 /**
  * HeroBackdrop - the hero's fall line: steady, a drop at 2am, then see it,
- * name it, bring it back. Beside the text from 1280px, under the buttons below.
+ * name it, bring it back. Beside the text from 1024px, under the buttons below.
  */
 const level = 60;
 const floor = 240;
@@ -11,29 +11,21 @@ const steps = [
   { n: '02', text: 'Name it', x: 200, y: floor - 20, anchor: 'start' },
   { n: '03', text: 'Bring it back', x: 472, y: level - 18, anchor: 'end' },
 ];
-const boxes = [
-  'absolute inset-y-[14%] right-8 hidden w-[36%] xl:block',
-  'absolute inset-x-4 bottom-6 h-56 md:inset-x-8 xl:hidden',
-];
 const display = 'font-family: var(--font-family-display);';
 ---
 
-<div class="hero-backdrop pointer-events-none absolute inset-0" aria-hidden="true">
-  {boxes.map((box) => (
-    <div class={box}>
-      <svg class="h-full w-full" viewBox="0 0 480 300" preserveAspectRatio="xMaxYMid meet">
-        <line x1="0" x2="480" y1={level} y2={level} class="stroke-neutral" stroke-width="1.5" stroke-dasharray="6 6" />
-        <path d={line} pathLength="1" class="hb-line stroke-secondary-dark" fill="none" stroke-width="4" stroke-linejoin="round" />
-        <text x="78" y={level + 28} class="hb-label fill-text-lighter font-mono" font-size="14">2am, under load</text>
-        {steps.map(({ n, text, x, y, anchor }) => (
-          <g class="hb-label" text-anchor={anchor}>
-            <text x={x} y={y - 30} class="fill-text-lighter font-mono" font-size="13">{n}</text>
-            <text x={x} y={y} class="fill-text" font-size="28" font-weight="700" style={display}>{text}</text>
-          </g>
-        ))}
-      </svg>
-    </div>
-  ))}
+<div class="hero-backdrop pointer-events-none w-full max-w-120" aria-hidden="true">
+  <svg class="h-auto w-full" viewBox="0 0 480 300">
+    <line x1="0" x2="480" y1={level} y2={level} class="stroke-neutral" stroke-width="1.5" stroke-dasharray="6 6" />
+    <path d={line} pathLength="1" class="hb-line stroke-secondary-dark" fill="none" stroke-width="4" stroke-linejoin="round" />
+    <text x="78" y={level + 28} class="hb-label fill-text-lighter font-mono" font-size="14">2am, under load</text>
+    {steps.map(({ n, text, x, y, anchor }) => (
+      <g class="hb-label" text-anchor={anchor}>
+        <text x={x} y={y - 30} class="fill-text-lighter font-mono" font-size="13">{n}</text>
+        <text x={x} y={y} class="fill-text" font-size="28" font-weight="700" style={display}>{text}</text>
+      </g>
+    ))}
+  </svg>
 </div>
 
 <style>
