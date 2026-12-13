@@ -3,7 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../utils/cn';
 
 const link = cva(
-  'transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 rounded-md',
+  'transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:rounded-md',
   {
     variants: {
       variant: {
@@ -41,7 +41,7 @@ const externalAttrs = external ? {
   rel: 'noopener noreferrer'
 } : {};
 
-// Current page path for tracking source
+// Current page path for tracking source. The tracking script sits flush against </a>: any whitespace there renders as a space before the punctuation that follows a link.
 const currentPath = Astro.url.pathname;
 ---
 
@@ -52,17 +52,11 @@ const currentPath = Astro.url.pathname;
   data-track-outbound={trackClick ? 'true' : undefined}
   data-track-destination={trackClick ? href : undefined}
   data-track-source={trackClick ? currentPath : undefined}
->
-  <slot />
-  {external && variant === 'external' && (
+><slot />{external && variant === 'external' && (
     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
     </svg>
-  )}
-</a>
-
-{/* Client-side tracking script for outbound links */}
-<script>
+  )}</a><script>
   import { trackOutboundLink } from '@/utils/analytics';
 
   // Track outbound link clicks

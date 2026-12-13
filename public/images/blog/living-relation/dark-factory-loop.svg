@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" role="img" aria-label="Two factories. In the dark factory, no human experiences the outcome. In the one I keep, I experience the outcome and change the factory based on it, in a loop.">
+<g font-family="system-ui, sans-serif" font-size="36" font-weight="600" fill="#0F172A" stroke="#0F172A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<text x="40" y="60" stroke="none" font-weight="700">Dark factory</text>
+<text x="480" y="60" stroke="none" font-weight="700">What I keep</text>
+<rect x="40" y="100" width="170" height="70" rx="16" fill="#FFFFFF"/>
+<text x="125" y="146" stroke="none" text-anchor="middle" font-size="30">Factory</text>
+<rect x="270" y="100" width="150" height="70" rx="16" fill="#FFFFFF"/>
+<text x="345" y="146" stroke="none" text-anchor="middle" font-size="30">Outcome</text>
+<path d="M212 135 H266" fill="none"/><path d="M254 127 L268 135 L254 143" fill="none"/>
+<rect x="480" y="100" width="170" height="70" rx="16" fill="#FFFFFF"/>
+<text x="565" y="146" stroke="none" text-anchor="middle" font-size="30">Factory</text>
+<rect x="710" y="100" width="150" height="70" rx="16" fill="#FFFFFF"/>
+<text x="785" y="146" stroke="none" text-anchor="middle" font-size="30">Outcome</text>
+<path d="M652 135 H706" fill="none"/><path d="M694 127 L708 135 L694 143" fill="none"/>
+<circle cx="345" cy="300" r="50" fill="none" stroke="#94A3B8" stroke-dasharray="10 12"/>
+<text x="345" y="388" stroke="none" text-anchor="middle" font-size="26" fill="#475569" font-weight="500">no human</text>
+<circle cx="785" cy="300" r="50" fill="#F4C430"/>
+<text x="785" y="313" stroke="none" text-anchor="middle" font-size="40" font-weight="700">I</text>
+<path d="M785 172 V244" fill="none"/><path d="M793 234 L785 248 L777 234" fill="none"/>
+<text x="770" y="218" stroke="none" text-anchor="end" font-size="26" fill="#475569" font-weight="500">experiences</text>
+<path d="M733 300 H565 V176" fill="none"/><path d="M557 188 L565 174 L573 188" fill="none"/>
+<text x="650" y="340" stroke="none" text-anchor="middle" font-size="26" fill="#475569" font-weight="500">changes it</text>
+</g></svg>
