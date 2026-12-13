@@ -8,16 +8,15 @@ import Body from '@/components/typography/Body.astro';
 
 const stops = [
   { year: '2013', where: 'Adintop' },
-  { year: '2015', where: 'Instabug' },
+  { year: '2015', end: '2016', where: 'Instabug', field: 'Developer tools', what: 'Crash reporting and user feedback tools that help mobile developers ship better apps.' },
   { year: '2017', where: 'Eventtus' },
-  { year: '2018', where: 'Statsbomb' },
-  { year: '2022', where: 'Wise' },
+  { year: '2018', end: '2022', where: 'Statsbomb', field: 'Sports data', what: 'Live match collection where the rules are data and collectors work side by side.' },
+  { year: '2022', end: 'now', where: 'Wise', field: 'Fintech content', what: 'Editorial systems where 20 teams share content and the rules differ by market.' },
 ];
-const places = [
-  { field: 'Fintech content', where: 'Wise', years: '2022–now', what: 'Editorial systems where 20 teams share content and the rules differ by market.' },
-  { field: 'Sports data', where: 'Statsbomb', years: '2018–2022', what: 'Live match collection where the rules are data and collectors work side by side.' },
-  { field: 'Developer tools', where: 'Instabug', years: '2015–2016', what: 'Crash reporting and user feedback tools that help mobile developers ship better apps.' },
-];
+const places = stops
+  .filter((s) => s.what)
+  .map((s) => ({ ...s, years: `${s.year}–${s.end}` }))
+  .reverse();
 ---
 
 <Layout {...pages.about}>
