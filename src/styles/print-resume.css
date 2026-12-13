@@ -8,7 +8,7 @@
 
   html,
   body {
-    background: #F5F1E8 !important;
+    background: var(--color-background) !important;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
     font-size: 9pt;
