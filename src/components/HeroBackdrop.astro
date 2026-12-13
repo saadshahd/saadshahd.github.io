@@ -2,6 +2,7 @@
 /**
  * HeroBackdrop - the hero's fall line: steady, a drop at 2am, then see it,
  * name it, bring it back. Beside the text from 1024px, under the buttons below.
+ * It draws once the page fires 'hero:settled'.
  */
 const level = 60;
 const floor = 240;
@@ -16,7 +17,7 @@ const display = 'font-family: var(--font-family-display);';
 
 <div class="hero-backdrop pointer-events-none w-full max-w-120" aria-hidden="true">
   <svg class="h-auto w-full" viewBox="0 0 480 300">
-    <line x1="0" x2="480" y1={level} y2={level} class="stroke-neutral" stroke-width="1.5" stroke-dasharray="6 6" />
+    <line x1="0" x2="480" y1={level} y2={level} class="hb-base stroke-neutral" stroke-width="1.5" stroke-dasharray="6 6" />
     <path d={line} pathLength="1" class="hb-line stroke-secondary-dark" fill="none" stroke-width="4" stroke-linejoin="round" />
     <text x="78" y={level + 28} class="hb-label fill-text-lighter font-mono" font-size="14">2am, under load</text>
     {steps.map(({ n, text, x, y, anchor }) => (
@@ -35,6 +36,7 @@ const display = 'font-family: var(--font-family-display);';
       stroke-dashoffset: calc(1 - var(--hb-shown, 0));
     }
 
+    .hb-base,
     .hb-label {
       opacity: var(--hb-shown, 0);
     }
@@ -47,7 +49,8 @@ const display = 'font-family: var(--font-family-display);';
 
   // when each label shows, as a share of the line drawn: the drop, the floor twice, the climb
   const labelAt = [0.08, 0.25, 0.5, 0.85];
-  const start = 1;
+  const baseFade = 0.4;
+  const start = baseFade;
   const duration = 2;
 
   // the stylesheet holds the start frame, so each step writes inline style, which wins over it
@@ -58,10 +61,12 @@ const display = 'font-family: var(--font-family-display);';
   function animateFallLine() {
     if (prefersReducedMotion()) return;
     for (const svg of document.querySelectorAll('.hero-backdrop svg')) {
+      reveal(svg.querySelector('.hb-base')!, 0, baseFade);
       reveal(svg.querySelector('.hb-line')!, start, duration, egyptianEasing.water);
       svg.querySelectorAll<SVGElement>('.hb-label').forEach((label, i) => reveal(label, start + labelAt[i] * duration, 0.4));
     }
   }
 
-  document.addEventListener('astro:page-load', animateFallLine);
+  // the figure waits until the hero text has faded in and settled
+  document.addEventListener('hero:settled', animateFallLine);
 </script>
