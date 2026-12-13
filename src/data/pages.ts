@@ -1,8 +1,9 @@
 import { frontmatter as statsbomb } from "@/pages/portfolio/statsbomb.mdx";
 
-// Every indexed page outside the blog collection. Each description quotes the
-// page's own visible lead text: change both together. The sitemap and
-// llms.txt list these pages, so a page left out here stays unlisted.
+// Every indexed page outside the blog collection. Home, Portfolio, Blog and
+// Contact show their description as their lead text; About and Resume quote
+// the start of theirs, so change both together. The sitemap and llms.txt list
+// these pages, so a page left out here stays unlisted.
 export interface Page {
   path: string;
   title: string;
@@ -14,7 +15,7 @@ export const pages = {
     path: "/",
     title: "Saad Shahd - Software Engineer",
     description:
-      "For fifteen years I chased systems that couldn't break. They broke anyway, at 2am, under load. Now I ask: when this fails, how fast can we see it, name it, and bring it back?",
+      "For years I chased systems that couldn't break. They broke anyway, at 2am, under load. Now I ask: when this fails, how fast can we see it, name it, and bring it back?",
   },
   portfolio: {
     path: "/portfolio",

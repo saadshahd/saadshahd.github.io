@@ -12,7 +12,7 @@ import Body from '../components/typography/Body.astro';
 <Layout {...pages.portfolio}>
   <Container width="default">
     <Heading level={1} as="h1" class="mb-2">Portfolio</Heading>
-    <Body size="lg" as="p" class="text-text-lighter mb-8">Selected case studies showcasing technical depth and impact</Body>
+    <Body size="lg" as="p" class="text-text-lighter mb-8">{pages.portfolio.description}</Body>
 
     <div class="grid gap-8 md:gap-16">
       <!-- Statsbomb Case Study -->

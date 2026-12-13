@@ -26,7 +26,7 @@ const entries = posts.map((post) => {
    <div class="blog-column">
     <Heading level={1} as="h1" class="mb-4"><span>Blog</span></Heading>
     <Body size="base" as="p" class="text-text-lighter mb-12">
-      On systems, engineering, and the questions worth sitting with
+      {pages.blog.description}
     </Body>
     {entries.slice(0, 1).map((e) => (
       <Card variant="case-study" href={e.href} class="mb-14">
