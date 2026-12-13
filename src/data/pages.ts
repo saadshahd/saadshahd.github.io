@@ -30,7 +30,7 @@ export const pages = {
     path: "/about",
     title: "About - Saad Shahd",
     description:
-      "Exploring how LLMs reveal design possibilities beyond code generation—architectural partnership, not just automation. Based in UK, working with distributed teams on fintech content systems.",
+      "I'm Saad Shahd, a builder in London. I grew up in Egypt and started thinking about systems at fourteen, reading The Pragmatic Programmer on Egyptian buses.",
   },
   resume: {
     path: "/resume",
